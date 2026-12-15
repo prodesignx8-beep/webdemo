@@ -1,184 +1,632 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="Lembaga Kursus Bahasa Inggris Intensif Kampung Inggris Pare - Small Class, Asrama English Area 24/7, dan Persiapan TOEFL.">
   <title>MR BEAN ENGLISH COURSE | Lembaga Kursus Bahasa Inggris Intensif</title>
-  
-  <!-- Google Fonts: Merriweather (Editorial Serif) & Plus Jakarta Sans (Clean Sans-Serif) -->
+
+  <!-- Preconnect & Non-Blocking Fonts + Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  </noscript>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['Merriweather', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              800: '#1E3A8A',
-              900: '#0F172A',
-              950: '#090D16'
-            },
-            maroon: {
-              700: '#9F1239',
-              800: '#881337',
-              900: '#4C0519'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
+  <!-- ===================================================================== -->
+  <!-- STATIC CSS (PENGGANTI TAILWIND CDN - RENDERING INSTAN 0ms)            -->
+  <!-- ===================================================================== -->
   <style>
-    /* Custom Scrollbar & Editorial Refinements */
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #1E293B;
-      background-color: #FFFFFF;
+    :root {
+      --navy-950: #090D16;
+      --navy-900: #0F172A;
+      --navy-800: #1E3A8A;
+      --navy-700: #1D4ED8;
+      --maroon-900: #4C0519;
+      --maroon-800: #881337;
+      --maroon-700: #9F1239;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --emerald-400: #34D399;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065F46;
+      --rose-50: #FFF1F2;
+      --rose-100: #FFE4E6;
+      --rose-200: #FECDD3;
+      --rose-400: #FB7185;
+      --rose-600: #E11D48;
+      --rose-700: #BE123C;
+      --rose-800: #9F1239;
+      --sky-50: #F0F9FF;
+      --sky-100: #E0F2FE;
+      --sky-200: #BAE6FD;
+      --sky-400: #38BDF8;
+      --amber-50: #FFFBEB;
+      --amber-100: #FEF3C7;
+      --amber-300: #FCD34D;
+      --amber-400: #FBBF24;
+      --amber-500: #F59E0B;
+      --amber-600: #D97706;
+      --amber-900: #78350F;
     }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate-800);
+      background-color: #FFFFFF;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--maroon-800);
+      color: #FFFFFF;
+    }
+
     h1, h2, h3, .font-editorial {
       font-family: 'Merriweather', Georgia, serif;
     }
-    .editorial-border {
-      border-bottom: 3px double #0F172A;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .loader-spinner {
-      border: 3px solid rgba(15, 23, 42, 0.1);
-      border-left-color: #881337;
-      border-radius: 50%;
-      width: 28px;
-      height: 28px;
-      animation: spin 0.8s linear infinite;
+
+    button, input, select, textarea {
+      font-family: inherit;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+
+    img {
+      display: block;
+      max-width: 100%;
     }
+
+    /* Container & Layout */
+    .container-main {
+      max-width: 80rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .container-narrow {
+      max-width: 56rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    @media (min-width: 640px) {
+      .container-main, .container-narrow {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .container-main, .container-narrow {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    /* Utilities */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .block { display: block; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .top-3 { top: 0.75rem; }
+    .top-5 { top: 1.25rem; }
+    .right-3 { right: 0.75rem; }
+    .right-5 { right: 1.25rem; }
+    .right-6 { right: 1.5rem; }
+    .bottom-3 { bottom: 0.75rem; }
+    .bottom-6 { bottom: 1.5rem; }
+    .left-3 { left: 0.75rem; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .w-full { width: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+
+    /* Spacing Helpers */
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .gap-8 { gap: 2rem; }
+    .space-x-1 > * + * { margin-left: 0.25rem; }
+    .space-x-2 > * + * { margin-left: 0.5rem; }
+    .space-x-2-5 > * + * { margin-left: 0.625rem; }
+    .space-x-3 > * + * { margin-left: 0.75rem; }
+    .space-x-3-5 > * + * { margin-left: 0.875rem; }
+    .space-x-4 > * + * { margin-left: 1rem; }
+    .space-x-8 > * + * { margin-left: 2rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3-5 > * + * { margin-top: 0.875rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-8 > * + * { margin-top: 2rem; }
+
+    .p-1 { padding: 0.25rem; }
+    .p-1-5 { padding: 0.375rem; }
+    .p-2-5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2-5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3-5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0-5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1-5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2-5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3-5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+    .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pt-8 { padding-top: 2rem; }
+    .pt-12 { padding-top: 3rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pb-6 { padding-bottom: 1.5rem; }
+    .pb-8 { padding-bottom: 2rem; }
+    .pb-12 { padding-bottom: 3rem; }
+    .pl-4 { padding-left: 1rem; }
+
+    .mt-0-5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+    .mb-10 { margin-bottom: 2.5rem; }
+    .mb-12 { margin-bottom: 3rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mr-1-5 { margin-right: 0.375rem; }
+    .mr-2 { margin-right: 0.5rem; }
+    .ml-2 { margin-left: 0.5rem; }
+    .my-8 { margin-top: 2rem; margin-bottom: 2rem; }
+
+    /* Typography */
+    .text-10 { font-size: 0.625rem; line-height: 1rem; }
+    .text-11 { font-size: 0.6875rem; line-height: 1rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+
+    /* Colors */
+    .bg-white { background-color: #FFFFFF; }
+    .bg-slate-50 { background-color: var(--slate-50); }
+    .bg-slate-100 { background-color: var(--slate-100); }
+    .bg-slate-200 { background-color: var(--slate-200); }
+    .bg-slate-800 { background-color: var(--slate-800); }
+    .bg-navy-800 { background-color: var(--navy-800); }
+    .bg-navy-900 { background-color: var(--navy-900); }
+    .bg-navy-950 { background-color: var(--navy-950); }
+    .bg-maroon-800 { background-color: var(--maroon-800); }
+    .bg-emerald-600 { background-color: var(--emerald-600); }
+    .bg-emerald-700 { background-color: var(--emerald-700); }
+    .bg-rose-50 { background-color: var(--rose-50); }
+    .bg-rose-100 { background-color: var(--rose-100); }
+    .bg-rose-700 { background-color: var(--rose-700); }
+    .bg-sky-50 { background-color: var(--sky-50); }
+    .bg-sky-100 { background-color: var(--sky-100); }
+    .bg-amber-50 { background-color: var(--amber-50); }
+    .bg-amber-100 { background-color: var(--amber-100); }
+
+    .text-white { color: #FFFFFF; }
+    .text-slate-200 { color: var(--slate-200); }
+    .text-slate-300 { color: var(--slate-300); }
+    .text-slate-400 { color: var(--slate-400); }
+    .text-slate-500 { color: var(--slate-500); }
+    .text-slate-600 { color: var(--slate-600); }
+    .text-slate-700 { color: var(--slate-700); }
+    .text-slate-800 { color: var(--slate-800); }
+    .text-navy-800 { color: var(--navy-800); }
+    .text-navy-900 { color: var(--navy-900); }
+    .text-maroon-800 { color: var(--maroon-800); }
+    .text-rose-400 { color: var(--rose-400); }
+    .text-rose-700 { color: var(--rose-700); }
+    .text-emerald-400 { color: var(--emerald-400); }
+    .text-emerald-600 { color: var(--emerald-600); }
+    .text-sky-400 { color: var(--sky-400); }
+    .text-amber-400 { color: var(--amber-400); }
+    .text-amber-500 { color: var(--amber-500); }
+    .text-amber-600 { color: var(--amber-600); }
+    .text-amber-900 { color: var(--amber-900); }
+
+    /* Borders & Radius & Shadows */
+    .border { border: 1px solid var(--slate-200); }
+    .border-2 { border: 2px solid var(--navy-900); }
+    .border-t { border-top: 1px solid var(--slate-200); }
+    .border-t-4 { border-top: 4px solid var(--maroon-800); }
+    .border-b { border-bottom: 1px solid var(--slate-200); }
+    .border-l { border-left: 1px solid var(--slate-200); }
+    .border-l-4 { border-left: 4px solid var(--navy-900); }
+    .border-y { border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+    .border-slate-100 { border-color: var(--slate-100); }
+    .border-slate-200 { border-color: var(--slate-200); }
+    .border-slate-300 { border-color: var(--slate-300); }
+    .border-slate-600 { border-color: var(--slate-600); }
+    .border-slate-700 { border-color: var(--slate-700); }
+    .border-slate-800 { border-color: var(--slate-800); }
+    .border-navy-900 { border-color: var(--navy-900); }
+    .border-rose-200 { border-color: var(--rose-200); }
+    .border-sky-200 { border-color: var(--sky-200); }
+    .border-amber-300 { border-color: var(--amber-300); }
+    .border-emerald-800 { border-color: var(--emerald-800); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .shadow-xs { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04); }
+    .shadow-sm { box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.06); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.06); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.05); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35); }
+
+    .editorial-border { border-bottom: 3px double var(--navy-900); }
+
+    /* Interactive States & Transitions */
+    .transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .btn-maroon { background-color: var(--maroon-800); color: #fff; border: none; }
+    .btn-maroon:hover { background-color: var(--maroon-700); }
+    .btn-navy { background-color: var(--navy-900); color: #fff; border: none; }
+    .btn-navy:hover { background-color: var(--navy-800); }
+    .btn-emerald { background-color: var(--emerald-600); color: #fff; border: none; }
+    .btn-emerald:hover { background-color: var(--emerald-700); }
+    .btn-outline-navy { background-color: #fff; color: var(--navy-900); border: 2px solid var(--navy-900); }
+    .btn-outline-navy:hover { background-color: var(--slate-50); }
+    .card-hover:hover { border-color: var(--navy-800); box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.08); }
+    .card-hover:hover .card-zoom-img { transform: scale(1.05); }
+    .card-zoom-img { transition: transform 0.3s ease; }
+
+    /* Specific Components */
+    .logo-header { width: 3rem; height: 3rem; object-fit: cover; }
+    .hero-img { width: 100%; height: 16rem; object-fit: cover; }
+    .program-img { width: 100%; height: 12rem; object-fit: cover; }
+    .icon-box { width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; font-size: 1.125rem; }
+    .avatar-circle { width: 2.25rem; height: 2.25rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; }
+    .modal-backdrop { background-color: rgba(9, 13, 22, 0.72); backdrop-filter: blur(4px); }
+    .modal-card { background-color: #fff; border-radius: 0.75rem; width: 100%; max-width: 32rem; overflow: hidden; }
+    .modal-card-sm { background-color: #fff; border-radius: 0.75rem; width: 100%; max-width: 24rem; overflow: hidden; }
+    .form-control {
+      width: 100%;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--slate-300);
+      font-size: 0.875rem;
+      outline: none;
+      background-color: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-control:focus {
+      border-color: var(--navy-900);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+    }
+    .file-input {
+      display: block;
+      width: 100%;
+      font-size: 0.75rem;
+      color: var(--slate-600);
+      cursor: pointer;
+    }
+    .file-input::file-selector-button {
+      margin-right: 0.625rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.5rem;
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--navy-900);
+      color: #fff;
+      cursor: pointer;
+    }
+    .file-input-maroon::file-selector-button {
+      background-color: var(--maroon-800);
+    }
+
+    .nav-link {
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-link:hover {
+      color: var(--maroon-800);
+      border-bottom-color: var(--maroon-800);
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      background-color: var(--emerald-600);
+      color: #fff;
+      padding: 0.875rem 1.125rem;
+      border-radius: 9999px;
+      border: none;
+      box-shadow: 0 15px 30px -5px rgba(5, 150, 105, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .floating-wa:hover {
+      background-color: var(--emerald-700);
+      transform: scale(1.05);
+    }
+
+    /* Responsive Grids & Breakpoints */
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-full { grid-column: 1 / -1; }
+
+    .sm-inline { display: none; }
+    .sm-flex { display: none; }
+    .sm-block { display: none; }
+    .md-inline-flex { display: none; }
+    .lg-flex { display: none; }
+    .lg-hidden { display: block; }
+
+    @media (min-width: 640px) {
+      .sm-inline { display: inline; }
+      .sm-flex { display: flex; }
+      .sm-block { display: block; }
+      .sm-flex-row { flex-direction: row; }
+      .sm-items-center { align-items: center; }
+      .sm-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm-text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm-text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+      .sm-text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm-text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm-text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .logo-header { width: 3.5rem; height: 3.5rem; }
+      .hero-img { height: 18rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md-inline-flex { display: inline-flex; }
+      .md-flex-row { flex-direction: row; }
+      .md-items-end { align-items: flex-end; }
+      .md-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md-text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .md-pt-12 { padding-top: 3rem; }
+      .md-pb-16 { padding-bottom: 4rem; }
+      .md-py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg-flex { display: flex; }
+      .lg-hidden { display: none !important; }
+      .lg-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg-grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg-col-span-4 { grid-column: span 4 / span 4; }
+      .lg-col-span-5 { grid-column: span 5 / span 5; }
+      .lg-col-span-7 { grid-column: span 7 / span 7; }
+      .lg-col-span-8 { grid-column: span 8 / span 8; }
+      .lg-gap-8 { gap: 2rem; }
+      .lg-gap-12 { gap: 3rem; }
+      .hero-headline { font-size: 2.625rem; line-height: 1.2; }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: var(--maroon-800);
+      animation: pulseDot 1.5s infinite ease-in-out;
+    }
+
+    /* Table Styles */
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem; }
+    .data-table th { background-color: var(--slate-50); border-bottom: 1px solid var(--slate-200); padding: 0.875rem 1rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--slate-600); }
+    .data-table td { border-bottom: 1px solid var(--slate-200); padding: 0.75rem 1rem; }
+    .data-table tr:hover td { background-color: var(--slate-50); }
+    .divide-y > * + * { border-top: 1px solid var(--slate-200); }
   </style>
 </head>
-<body class="antialiased selection:bg-maroon-800 selection:text-white">
+<body>
 
   <!-- ===================================================================== -->
   <!-- KONFIGURASI GOOGLE APPS SCRIPT WEB APP API                             -->
   <!-- ===================================================================== -->
   <script>
-    /**
-     * GANTI URL DI BAWAH INI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
-     * Contoh: "https://script.google.com/macros/s/AKfycbx.../exec"
-     * Jika dibiarkan kosong, aplikasi akan tetap berjalan menggunakan Data Bawaan (Demo Mode)
-     */
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbN6M15eZpl6xvtdFub0RY7mUnKgYkFViVV2XpMxzOktj-RYixo0KgikxzslPfEFWPtA/exec"; 
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbN6M15eZpl6xvtdFub0RY7mUnKgYkFViVV2XpMxzOktj-RYixo0KgikxzslPfEFWPtA/exec";
   </script>
 
-  <!-- GLOBAL LOADING INDICATOR -->
-  <div id="globalLoader" class="fixed inset-0 z-50 bg-white/85 backdrop-blur-sm hidden flex-col items-center justify-center">
-    <div class="loader-spinner mb-3"></div>
-    <p id="loaderText" class="text-sm font-semibold text-navy-900 tracking-wide">Sedang mengambil data...</p>
-  </div>
-
-  <!-- TOAST NOTIFICATION (Pengganti alert()) -->
-  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+  <!-- TOAST NOTIFICATION (Non-blocking feedback) -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" style="max-width: 24rem; width: calc(100% - 2.5rem);"></div>
 
   <!-- ===================================================================== -->
-  <!-- PANEL PUBLIK (HALAMAN DEPAN)                                          -->
+  <!-- PANEL PUBLIK (HALAMAN DEPAN - LANGSUNG TAMPIL 0ms)                    -->
   <!-- ===================================================================== -->
   <div id="publicView">
     
-    <!-- TOP BAR (Tanggal Otomatis, Jam Operasional, Tombol Login Admin) -->
+    <!-- TOP BAR -->
     <div class="bg-navy-900 text-slate-200 text-xs py-2 border-b border-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="container-main flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center space-x-4">
           <span class="flex items-center font-medium text-white">
-            <i class="fa-regular fa-calendar-days mr-1.5 text-rose-400"></i>
+            <i class="fa-regular fa-calendar-days mr-1-5 text-rose-400"></i>
             <span id="currentDateDisplay">Memuat tanggal...</span>
           </span>
-          <span class="hidden sm:inline text-slate-500">|</span>
-          <span class="hidden sm:flex items-center">
-            <i class="fa-regular fa-clock mr-1.5 text-rose-400"></i>
+          <span class="sm-inline text-slate-500">|</span>
+          <span class="sm-flex items-center">
+            <i class="fa-regular fa-clock mr-1-5 text-rose-400"></i>
             Jam Operasional: 07:00 - 22:00 WIB
           </span>
         </div>
         <div class="flex items-center space-x-3">
-          <span id="syncStatusBadge" class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5"></span> Sistem Online
+          <span id="syncStatusBadge" class="md-inline-flex items-center px-2 py-0-5 rounded text-11 bg-slate-800 text-slate-300">
+            <span style="width:6px;height:6px;border-radius:9999px;background:#34D399;margin-right:6px;"></span> Sistem Siap
           </span>
-          <button onclick="openLoginModal()" class="inline-flex items-center px-3 py-1 rounded bg-maroon-800 hover:bg-maroon-700 text-white font-semibold transition text-xs cursor-pointer">
-            <i class="fa-solid fa-lock mr-1.5"></i> Login Admin
+          <button onclick="openLoginModal()" class="inline-flex items-center px-3 py-1 rounded btn-maroon font-semibold transition text-xs cursor-pointer">
+            <i class="fa-solid fa-lock mr-1-5"></i> Login Admin
           </button>
         </div>
       </div>
     </div>
 
-    <!-- HEADER UTAMA (Gaya Masthead Editorial Nasional) -->
+    <!-- HEADER UTAMA -->
     <header class="bg-white sticky top-0 z-40 shadow-sm border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="container-main">
         <!-- Brand Row -->
         <div class="py-4 flex items-center justify-between border-b border-slate-100">
-          <a href="#beranda" class="flex items-center space-x-3.5 group">
-            <img id="headerLogo" src="https://placehold.co/120x120/0f172a/ffffff?text=MB" 
+          <a href="#beranda" class="flex items-center space-x-3-5">
+            <img id="headerLogo" src="https://placehold.co/120x120/0f172a/ffffff.webp?text=MB" 
                  referrerpolicy="no-referrer"
-                 onerror="this.src='https://placehold.co/120x120/0f172a/ffffff?text=MB'"
+                 decoding="async"
+                 onerror="this.src='https://placehold.co/120x120/0f172a/ffffff.webp?text=MB'"
                  alt="Logo Mr Bean" 
-                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover border border-slate-200 shadow-sm">
+                 class="logo-header rounded-lg border border-slate-200 shadow-sm">
             <div>
               <div class="flex items-center space-x-2">
-                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest bg-maroon-800 text-white rounded">Kampung Inggris Pare</span>
+                <span class="px-2 py-0-5 text-10 font-bold uppercase tracking-widest bg-maroon-800 text-white rounded">Kampung Inggris Pare</span>
               </div>
-              <h1 id="headerInstitutionName" class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-navy-900 mt-0.5">
+              <h1 id="headerInstitutionName" class="text-xl sm-text-2xl md-text-3xl font-black tracking-tight text-navy-900 mt-0-5">
                 MR BEAN ENGLISH COURSE
               </h1>
-              <p class="text-xs text-slate-500 hidden sm:block">Pusat Pendidikan Bahasa Inggris Intensif, Asrama English Area & Persiapan TOEFL</p>
+              <p class="text-xs text-slate-500 sm-block">Pusat Pendidikan Bahasa Inggris Intensif, Asrama English Area & Persiapan TOEFL</p>
             </div>
           </a>
 
           <!-- Desktop Quick CTA & Mobile Menu Button -->
           <div class="flex items-center space-x-3">
-            <button onclick="openRegisterModal()" class="hidden md:inline-flex items-center px-4 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition shadow-sm cursor-pointer">
+            <button onclick="openRegisterModal()" class="md-inline-flex items-center px-4 py-2-5 rounded-lg btn-navy text-sm font-semibold transition shadow-sm cursor-pointer">
               <i class="fa-brands fa-whatsapp mr-2 text-emerald-400 text-base"></i> Konsultasi & Daftar
             </button>
-            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50">
+            <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu Navigasi" class="lg-hidden p-2-5 rounded-lg border border-slate-200 text-slate-700 bg-white cursor-pointer">
               <i class="fa-solid fa-bars text-lg"></i>
             </button>
           </div>
         </div>
 
         <!-- Navigation Links (Desktop) -->
-        <nav class="hidden lg:flex items-center justify-between py-2.5 text-sm font-semibold text-slate-700">
+        <nav class="lg-flex items-center justify-between py-2-5 text-sm font-semibold text-slate-700">
           <div class="flex items-center space-x-8">
-            <a href="#beranda" class="hover:text-maroon-800 transition py-1 border-b-2 border-transparent hover:border-maroon-800">Beranda</a>
-            <a href="#program" onclick="switchProgramTab('Offline')" class="hover:text-maroon-800 transition py-1 border-b-2 border-transparent hover:border-maroon-800">Program Offline</a>
-            <a href="#program" onclick="switchProgramTab('Online')" class="hover:text-maroon-800 transition py-1 border-b-2 border-transparent hover:border-maroon-800">Program Online</a>
-            <a href="#fasilitas" class="hover:text-maroon-800 transition py-1 border-b-2 border-transparent hover:border-maroon-800">Fasilitas & Keunggulan</a>
-            <a href="#testimoni" class="hover:text-maroon-800 transition py-1 border-b-2 border-transparent hover:border-maroon-800">Testimoni Alumni</a>
-            <a href="#faq" class="hover:text-maroon-800 transition py-1 border-b-2 border-transparent hover:border-maroon-800">FAQ</a>
+            <a href="#beranda" class="nav-link">Beranda</a>
+            <a href="#program" onclick="switchProgramTab('Offline')" class="nav-link">Program Offline</a>
+            <a href="#program" onclick="switchProgramTab('Online')" class="nav-link">Program Online</a>
+            <a href="#fasilitas" class="nav-link">Fasilitas & Keunggulan</a>
+            <a href="#testimoni" class="nav-link">Testimoni Alumni</a>
+            <a href="#faq" class="nav-link">FAQ</a>
           </div>
           <div class="text-xs font-medium text-maroon-800 flex items-center">
-            <span class="w-2 h-2 rounded-full bg-maroon-800 animate-ping mr-2"></span>
+            <span class="pulse-dot mr-2"></span>
             Periode Masuk: Tanggal 10 & 25 Setiap Bulan
           </div>
         </nav>
 
         <!-- Mobile Navigation Drawer -->
-        <div id="mobileMenu" class="hidden lg:hidden py-3 border-t border-slate-100 space-y-2 text-sm font-semibold">
-          <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800">Beranda</a>
-          <a href="#program" onclick="switchProgramTab('Offline'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800">Program Offline</a>
-          <a href="#program" onclick="switchProgramTab('Online'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800">Program Online</a>
-          <a href="#fasilitas" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800">Fasilitas & Keunggulan</a>
-          <a href="#testimoni" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800">Testimoni Alumni</a>
-          <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-800">FAQ</a>
+        <div id="mobileMenu" class="hidden lg-hidden py-3 border-t border-slate-100 space-y-2 text-sm font-semibold">
+          <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Beranda</a>
+          <a href="#program" onclick="switchProgramTab('Offline'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Program Offline</a>
+          <a href="#program" onclick="switchProgramTab('Online'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Program Online</a>
+          <a href="#fasilitas" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Fasilitas & Keunggulan</a>
+          <a href="#testimoni" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Testimoni Alumni</a>
+          <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">FAQ</a>
           <div class="pt-2">
-            <button onclick="openRegisterModal(); toggleMobileMenu()" class="w-full py-2.5 rounded-lg bg-maroon-800 text-white font-semibold text-center">
+            <button onclick="openRegisterModal(); toggleMobileMenu()" class="w-full py-2-5 rounded-lg btn-maroon font-semibold text-center cursor-pointer">
               Daftar Sekarang via WhatsApp
             </button>
           </div>
@@ -186,62 +634,64 @@
       </div>
     </header>
 
-    <!-- HERO SECTION (Gaya Headline Editorial Kredibel) -->
-    <section id="beranda" class="bg-white pt-8 pb-12 md:pt-12 md:pb-16 border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <!-- HERO SECTION -->
+    <section id="beranda" class="bg-white pt-8 pb-12 md-pt-12 md-pb-16 border-b border-slate-200">
+      <div class="container-main">
+        <div class="grid grid-cols-1 lg-grid-cols-12 gap-8 lg-gap-12 items-center">
           
-          <!-- Kolom Kiri: Headline Utama -->
-          <div class="lg:col-span-7 space-y-5">
+          <!-- Kolom Kiri -->
+          <div class="lg-col-span-7 space-y-5">
             <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-navy-900 uppercase tracking-wider">
               <span class="text-maroon-800"><i class="fa-solid fa-award"></i></span>
               <span>Terakreditasi & Berizin Resmi Dinas Pendidikan</span>
             </div>
             
-            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-navy-900 leading-[1.2] tracking-tight">
-              Kuasai Bahasa Inggris Secara Intensif dalam Lingkungan <span class="text-maroon-800 underline decoration-maroon-800/30 underline-offset-4">English Area 24/7</span>
+            <h2 class="text-3xl sm-text-4xl hero-headline font-black text-navy-900 tracking-tight">
+              Kuasai Bahasa Inggris Secara Intensif dalam Lingkungan <span class="text-maroon-800" style="text-decoration: underline; text-decoration-color: rgba(136,19,55,0.3); text-underline-offset: 4px;">English Area 24/7</span>
             </h2>
             
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p class="text-base sm-text-lg text-slate-600 leading-relaxed">
               Metode pembelajaran terstruktur dengan sistem <strong>Small Class (maksimal 15 siswa per kelas)</strong>, bimbingan tutor tersertifikasi, asrama wajib berbahasa Inggris, serta sertifikat resmi untuk menunjang karier dan beasiswa Anda.
             </p>
 
-            <!-- Sorotan Statistik Editorial -->
+            <!-- Sorotan Statistik -->
             <div class="grid grid-cols-3 gap-4 py-4 border-y border-slate-200">
               <div>
-                <p class="text-2xl sm:text-3xl font-black text-navy-900 font-editorial">15<span class="text-maroon-800 text-lg"> Max</span></p>
-                <p class="text-xs text-slate-500 font-medium mt-0.5">Siswa per Kelas</p>
+                <p class="text-2xl sm-text-3xl font-black text-navy-900 font-editorial">15<span class="text-maroon-800 text-lg"> Max</span></p>
+                <p class="text-xs text-slate-500 font-medium mt-0-5">Siswa per Kelas</p>
               </div>
               <div class="border-l border-slate-200 pl-4">
-                <p class="text-2xl sm:text-3xl font-black text-navy-900 font-editorial">24/7</p>
-                <p class="text-xs text-slate-500 font-medium mt-0.5">Asrama English Area</p>
+                <p class="text-2xl sm-text-3xl font-black text-navy-900 font-editorial">24/7</p>
+                <p class="text-xs text-slate-500 font-medium mt-0-5">Asrama English Area</p>
               </div>
               <div class="border-l border-slate-200 pl-4">
-                <p class="text-2xl sm:text-3xl font-black text-navy-900 font-editorial">12.500+</p>
-                <p class="text-xs text-slate-500 font-medium mt-0.5">Alumni Tersertifikasi</p>
+                <p class="text-2xl sm-text-3xl font-black text-navy-900 font-editorial">12.500+</p>
+                <p class="text-xs text-slate-500 font-medium mt-0-5">Alumni Tersertifikasi</p>
               </div>
             </div>
 
             <!-- CTA Buttons -->
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-              <button onclick="openRegisterModal()" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer">
+            <div class="flex flex-col sm-flex-row gap-3 pt-2">
+              <button onclick="openRegisterModal()" class="inline-flex items-center justify-center px-6 py-3-5 rounded-lg btn-maroon font-bold text-sm sm-text-base shadow-md transition cursor-pointer">
                 <i class="fa-brands fa-whatsapp mr-2 text-lg"></i> Daftar Sekarang via WhatsApp
               </button>
-              <a href="#program" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-navy-900 border-2 border-navy-900 font-bold text-sm sm:text-base transition">
+              <a href="#program" class="inline-flex items-center justify-center px-6 py-3-5 rounded-lg btn-outline-navy font-bold text-sm sm-text-base transition">
                 Lihat Paket & Harga <i class="fa-solid fa-arrow-down ml-2 text-xs"></i>
               </a>
             </div>
           </div>
 
-          <!-- Kolom Kanan: Kartu Berita / Sorotan Program Utama -->
-          <div class="lg:col-span-5">
+          <!-- Kolom Kanan: Sorotan Akademik -->
+          <div class="lg-col-span-5">
             <div class="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm">
               <div class="relative">
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" 
-                     onerror="this.src='https://placehold.co/800x500/0f172a/ffffff?text=Mr+Bean+English+Course'"
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?fm=webp&auto=format&fit=crop&w=800&q=80" 
+                     fetchpriority="high"
+                     decoding="async"
+                     onerror="this.src='https://placehold.co/800x500/0f172a/ffffff.webp?text=Mr+Bean+English+Course'"
                      alt="Suasana Belajar di Mr Bean English Course" 
-                     class="w-full h-64 sm:h-72 object-cover">
-                <div class="absolute top-3 left-3 bg-navy-900 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded">
+                     class="hero-img">
+                <div class="absolute top-3 left-3 bg-navy-900 text-white text-11 font-bold uppercase tracking-wider px-3 py-1 rounded">
                   Sorotan Akademik
                 </div>
               </div>
@@ -259,7 +709,7 @@
                 </p>
                 <div class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs font-semibold text-navy-800">
                   <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Gratis Penjemputan Stasiun Kediri</span>
-                  <a href="#fasilitas" class="text-maroon-800 hover:underline">Selengkapnya →</a>
+                  <a href="#fasilitas" class="text-maroon-800">Selengkapnya →</a>
                 </div>
               </div>
             </div>
@@ -269,32 +719,31 @@
       </div>
     </section>
 
-    <!-- KATALOG PAKET KURSUS (TAB INTERAKTIF: OFFLINE & ONLINE) -->
-    <section id="program" class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- KATALOG PAKET KURSUS -->
+    <section id="program" class="py-14 md-py-20 bg-slate-50 border-b border-slate-200">
+      <div class="container-main">
         
-        <!-- Section Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between pb-6 mb-8 editorial-border gap-4">
+        <div class="flex flex-col md-flex-row md-items-end justify-between pb-6 mb-8 editorial-border gap-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-maroon-800">Katalog Pendidikan</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">Pilihan Program & Paket Kursus</h2>
+            <h2 class="text-2xl sm-text-3xl font-black text-navy-900 mt-1">Pilihan Program & Paket Kursus</h2>
           </div>
           
           <!-- Tab Switcher Offline / Online -->
-          <div class="inline-flex p-1 bg-slate-200/80 rounded-lg border border-slate-300 self-start md:self-auto">
+          <div class="inline-flex p-1 bg-slate-200 rounded-lg border border-slate-300" style="align-self: flex-start;">
             <button id="tabOfflineBtn" onclick="switchProgramTab('Offline')" 
-                    class="px-5 py-2.5 rounded-md text-sm font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer">
-              <i class="fa-solid fa-building-columns mr-1.5"></i> Program Offline (Pare)
+                    class="px-5 py-2-5 rounded-md text-sm font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer" style="border:none;">
+              <i class="fa-solid fa-building-columns mr-1-5"></i> Program Offline (Pare)
             </button>
             <button id="tabOnlineBtn" onclick="switchProgramTab('Online')" 
-                    class="px-5 py-2.5 rounded-md text-sm font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer">
-              <i class="fa-solid fa-laptop-house mr-1.5"></i> Program Online (Zoom)
+                    class="px-5 py-2-5 rounded-md text-sm font-bold transition text-slate-700 cursor-pointer" style="border:none;background:transparent;">
+              <i class="fa-solid fa-laptop-house mr-1-5"></i> Program Online (Zoom)
             </button>
           </div>
         </div>
 
         <!-- Info Banner Kategori -->
-        <div id="categoryBanner" class="mb-8 p-4 rounded-lg bg-white border-l-4 border-navy-900 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="categoryBanner" class="mb-8 p-4 rounded-lg bg-white border-l-4 shadow-xs flex flex-col sm-flex-row sm-items-center justify-between gap-3">
           <div class="text-sm text-slate-700">
             <strong class="text-navy-900">Program Offline Kampung Inggris Pare:</strong> Sudah termasuk fasilitas Asrama English Area, modul pembelajaran, dan sertifikat resmi.
           </div>
@@ -304,73 +753,53 @@
         </div>
 
         <!-- Grid Kartu Program -->
-        <div id="programsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Kartu program akan dirender oleh JavaScript -->
-        </div>
+        <div id="programsGrid" class="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-6 lg-gap-8"></div>
 
       </div>
     </section>
 
-    <!-- KEUNGGULAN UTAMA & FASILITAS (GRID 6 KOLOM) -->
-    <section id="fasilitas" class="py-14 md:py-20 bg-white border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
+    <!-- KEUNGGULAN UTAMA & FASILITAS -->
+    <section id="fasilitas" class="py-14 md-py-20 bg-white border-b border-slate-200">
+      <div class="container-main">
+        <div style="max-width: 48rem;" class="mb-12">
           <span class="text-xs font-bold uppercase tracking-widest text-maroon-800">Standar Kualitas</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">6 Keunggulan Utama Belajar di Mr Bean</h2>
-          <p class="text-slate-600 mt-2 text-sm sm:text-base">Kami merancang ekosistem belajar yang kondusif agar setiap peserta mengalami peningkatan signifikan sejak minggu pertama.</p>
+          <h2 class="text-2xl sm-text-3xl font-black text-navy-900 mt-1">6 Keunggulan Utama Belajar di Mr Bean</h2>
+          <p class="text-slate-600 mt-2 text-sm sm-text-base">Kami merancang ekosistem belajar yang kondusif agar setiap peserta mengalami peningkatan signifikan sejak minggu pertama.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Item 1 -->
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 hover:border-navy-800 transition">
-            <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center text-lg mb-4">
-              <i class="fa-solid fa-users-rectangle"></i>
-            </div>
+        <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-3 gap-6">
+          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
+            <div class="icon-box bg-navy-900 text-white mb-4"><i class="fa-solid fa-users-rectangle"></i></div>
             <h3 class="text-lg font-bold text-navy-900 mb-2">Small Class (Maks. 15 Siswa)</h3>
             <p class="text-sm text-slate-600 leading-relaxed">Jumlah peserta dibatasi maksimal 15 orang per kelas agar interaksi lebih intensif dan setiap siswa mendapat porsi praktik berbicara yang merata.</p>
           </div>
 
-          <!-- Item 2 -->
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 hover:border-navy-800 transition">
-            <div class="w-11 h-11 rounded-lg bg-maroon-800 text-white flex items-center justify-center text-lg mb-4">
-              <i class="fa-solid fa-house-chimney-user"></i>
-            </div>
+          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
+            <div class="icon-box bg-maroon-800 text-white mb-4"><i class="fa-solid fa-house-chimney-user"></i></div>
             <h3 class="text-lg font-bold text-navy-900 mb-2">Asrama English Area 24/7</h3>
             <p class="text-sm text-slate-600 leading-relaxed">Lingkungan tempat tinggal yang nyaman dan bersih dengan pendampingan Camp Tutor yang membiasakan percakapan bahasa Inggris sehari-hari.</p>
           </div>
 
-          <!-- Item 3 -->
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 hover:border-navy-800 transition">
-            <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center text-lg mb-4">
-              <i class="fa-solid fa-chalkboard-user"></i>
-            </div>
+          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
+            <div class="icon-box bg-navy-900 text-white mb-4"><i class="fa-solid fa-chalkboard-user"></i></div>
             <h3 class="text-lg font-bold text-navy-900 mb-2">Tutor Profesional & Ramah</h3>
             <p class="text-sm text-slate-600 leading-relaxed">Pengajar berpengalaman dengan metode penyampaian yang komunikatif, sabar membimbing dari tingkat pemula (nol) hingga mahir.</p>
           </div>
 
-          <!-- Item 4 -->
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 hover:border-navy-800 transition">
-            <div class="w-11 h-11 rounded-lg bg-maroon-800 text-white flex items-center justify-center text-lg mb-4">
-              <i class="fa-solid fa-certificate"></i>
-            </div>
+          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
+            <div class="icon-box bg-maroon-800 text-white mb-4"><i class="fa-solid fa-certificate"></i></div>
             <h3 class="text-lg font-bold text-navy-900 mb-2">Sertifikat Resmi Lembaga</h3>
             <p class="text-sm text-slate-600 leading-relaxed">Lulusan mendapatkan sertifikat resmi berizin Diknas yang valid digunakan untuk melamar pekerjaan, CPNS/BUMN, maupun syarat akademik.</p>
           </div>
 
-          <!-- Item 5 -->
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 hover:border-navy-800 transition">
-            <div class="w-11 h-11 rounded-lg bg-navy-900 text-white flex items-center justify-center text-lg mb-4">
-              <i class="fa-solid fa-van-shuttle"></i>
-            </div>
+          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
+            <div class="icon-box bg-navy-900 text-white mb-4"><i class="fa-solid fa-van-shuttle"></i></div>
             <h3 class="text-lg font-bold text-navy-900 mb-2">Gratis Penjemputan Kediri</h3>
             <p class="text-sm text-slate-600 leading-relaxed">Layanan penjemputan gratis dari Stasiun Kediri, Terminal Pare, dan titik pemberhentian travel langsung menuju asrama Mr Bean.</p>
           </div>
 
-          <!-- Item 6 -->
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 hover:border-navy-800 transition">
-            <div class="w-11 h-11 rounded-lg bg-maroon-800 text-white flex items-center justify-center text-lg mb-4">
-              <i class="fa-solid fa-book-open-reader"></i>
-            </div>
+          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
+            <div class="icon-box bg-maroon-800 text-white mb-4"><i class="fa-solid fa-book-open-reader"></i></div>
             <h3 class="text-lg font-bold text-navy-900 mb-2">Kurikulum Terpadu & Praktis</h3>
             <p class="text-sm text-slate-600 leading-relaxed">Mengintegrasikan Speaking, Pronunciation, Vocabulary, dan Grammar terapan sehingga siswa tidak hanya hafal rumus tapi lancar berbicara.</p>
           </div>
@@ -379,44 +808,42 @@
     </section>
 
     <!-- TESTIMONI ALUMNI -->
-    <section id="testimoni" class="py-14 md:py-20 bg-slate-50 border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimoni" class="py-14 md-py-20 bg-slate-50 border-b border-slate-200">
+      <div class="container-main">
         <div class="pb-6 mb-10 editorial-border">
           <span class="text-xs font-bold uppercase tracking-widest text-maroon-800">Suara Alumni</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">Pengalaman Nyata Peserta Kursus</h2>
+          <h2 class="text-2xl sm-text-3xl font-black text-navy-900 mt-1">Pengalaman Nyata Peserta Kursus</h2>
         </div>
 
-        <div id="testimonialsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Kartu testimoni dirender via JS -->
-        </div>
+        <div id="testimonialsGrid" class="grid grid-cols-1 md-grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- FAQ (ACCORDION BUKA-TUTUP) -->
-    <section id="faq" class="py-14 md:py-20 bg-white">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- FAQ -->
+    <section id="faq" class="py-14 md-py-20 bg-white">
+      <div class="container-narrow">
         <div class="text-center mb-10">
           <span class="text-xs font-bold uppercase tracking-widest text-maroon-800">Pusat Informasi</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+          <h2 class="text-2xl sm-text-3xl font-black text-navy-900 mt-1">Pertanyaan yang Sering Diajukan (FAQ)</h2>
           <p class="text-sm text-slate-600 mt-2">Informasi lengkap seputar pendaftaran, jadwal masuk, asrama, dan metode pembelajaran.</p>
         </div>
 
-        <div id="faqContainer" class="space-y-3">
-          <!-- Item FAQ Accordion dirender via JS -->
-        </div>
+        <div id="faqContainer" class="space-y-3"></div>
       </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-navy-900 text-slate-300 pt-12 pb-8 border-t-4 border-maroon-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+    <footer class="bg-navy-900 text-slate-300 pt-12 pb-8 border-t-4">
+      <div class="container-main">
+        <div class="grid grid-cols-1 md-grid-cols-3 gap-8 pb-8 border-b border-slate-800">
           <div>
             <div class="flex items-center space-x-3 mb-4">
-              <img id="footerLogo" src="https://placehold.co/120x120/0f172a/ffffff?text=MB" 
+              <img id="footerLogo" src="https://placehold.co/120x120/0f172a/ffffff.webp?text=MB" 
                    referrerpolicy="no-referrer"
-                   onerror="this.src='https://placehold.co/120x120/0f172a/ffffff?text=MB'"
-                   alt="Logo Footer" class="w-10 h-10 rounded object-cover bg-white">
+                   loading="lazy"
+                   decoding="async"
+                   onerror="this.src='https://placehold.co/120x120/0f172a/ffffff.webp?text=MB'"
+                   alt="Logo Footer" style="width:2.5rem;height:2.5rem;object-fit:cover;" class="rounded bg-white">
               <span id="footerInstitutionName" class="font-editorial font-bold text-lg text-white">MR BEAN ENGLISH COURSE</span>
             </div>
             <p class="text-sm text-slate-400 leading-relaxed">
@@ -426,12 +853,12 @@
 
           <div>
             <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-4">Navigasi Cepat</h4>
-            <ul class="space-y-2 text-sm">
-              <li><a href="#beranda" class="hover:text-white transition">Beranda Utama</a></li>
-              <li><a href="#program" onclick="switchProgramTab('Offline')" class="hover:text-white transition">Paket Kursus Offline Pare</a></li>
-              <li><a href="#program" onclick="switchProgramTab('Online')" class="hover:text-white transition">Paket Kursus Online Live</a></li>
-              <li><a href="#fasilitas" class="hover:text-white transition">Fasilitas & Keunggulan</a></li>
-              <li><a href="#faq" class="hover:text-white transition">Tanya Jawab (FAQ)</a></li>
+            <ul class="space-y-2 text-sm" style="list-style:none;">
+              <li><a href="#beranda" class="transition">Beranda Utama</a></li>
+              <li><a href="#program" onclick="switchProgramTab('Offline')" class="transition">Paket Kursus Offline Pare</a></li>
+              <li><a href="#program" onclick="switchProgramTab('Online')" class="transition">Paket Kursus Online Live</a></li>
+              <li><a href="#fasilitas" class="transition">Fasilitas & Keunggulan</a></li>
+              <li><a href="#faq" class="transition">Tanya Jawab (FAQ)</a></li>
             </ul>
           </div>
 
@@ -445,38 +872,37 @@
               <i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i>
               Admin Pendaftaran: <span id="footerWaNumber" class="text-white font-semibold">+62 812-3456-7890</span>
             </p>
-            <button onclick="openRegisterModal()" class="px-4 py-2 rounded bg-maroon-800 hover:bg-maroon-700 text-white text-xs font-bold transition cursor-pointer">
+            <button onclick="openRegisterModal()" class="px-4 py-2 rounded btn-maroon text-xs font-bold transition cursor-pointer">
               Formulir Pendaftaran Online
             </button>
           </div>
         </div>
 
-        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <div class="pt-6 flex flex-col sm-flex-row items-center justify-between text-xs text-slate-500 gap-2">
           <p>&copy; <span id="copyrightYear">2026</span> <span id="copyrightName">Mr Bean English Course</span>. Hak Cipta Dilindungi Undang-Undang.</p>
-          <p>Terhubung Real-Time dengan Google Sheets Database</p>
+          <p>PWA Enabled • Instant Cache Architecture</p>
         </div>
       </div>
     </footer>
 
     <!-- FLOATING WHATSAPP BUTTON -->
-    <button onclick="openDirectWhatsApp()" title="Chat Admin via WhatsApp"
-            class="fixed bottom-6 right-6 z-40 flex items-center space-x-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3.5 rounded-full shadow-xl transition transform hover:scale-105 cursor-pointer">
+    <button onclick="openDirectWhatsApp()" title="Chat Admin via WhatsApp" class="floating-wa">
       <i class="fa-brands fa-whatsapp text-2xl"></i>
-      <span class="font-bold text-sm hidden sm:inline">Tanya Admin</span>
+      <span class="font-bold text-sm sm-inline">Tanya Admin</span>
     </button>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL PENDAFTARAN SISWA (TERHUBUNG KE GOOGLE SHEETS & WHATSAPP)       -->
+  <!-- MODAL PENDAFTARAN SISWA (OPTIMISTIC UI + DIRECT WHATSAPP)             -->
   <!-- ===================================================================== -->
-  <div id="registerModal" class="fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+  <div id="registerModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-card shadow-2xl border border-slate-200 my-8">
       <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-rose-400">Formulir Resmi</span>
+          <span class="text-10 font-bold uppercase tracking-widest text-rose-400">Formulir Resmi</span>
           <h3 class="text-lg font-bold">Pendaftaran Kursus Bahasa Inggris</h3>
         </div>
-        <button onclick="closeRegisterModal()" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+        <button onclick="closeRegisterModal()" class="text-slate-400 p-1-5 cursor-pointer" style="background:none;border:none;">
           <i class="fa-solid fa-xmark text-xl"></i>
         </button>
       </div>
@@ -484,35 +910,28 @@
       <form id="registrationForm" onsubmit="handleRegistrationSubmit(event)" class="p-6 space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Nama Lengkap Siswa *</label>
-          <input type="text" id="regNama" required placeholder="Contoh: Budi Santoso"
-                 class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/20 outline-none text-sm">
+          <input type="text" id="regNama" required placeholder="Contoh: Budi Santoso" class="form-control">
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm-grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Nomor WhatsApp Aktif *</label>
-            <input type="tel" id="regNoHp" required placeholder="Contoh: 08123456789"
-                   class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/20 outline-none text-sm">
+            <input type="tel" id="regNoHp" required placeholder="Contoh: 08123456789" class="form-control">
           </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Asal Kota / Provinsi *</label>
-            <input type="text" id="regAsalKota" required placeholder="Contoh: Surabaya, Jawa Timur"
-                   class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/20 outline-none text-sm">
+            <input type="text" id="regAsalKota" required placeholder="Contoh: Surabaya, Jawa Timur" class="form-control">
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Pilihan Paket Kursus *</label>
-          <select id="regPaket" required
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/20 outline-none text-sm bg-white">
-            <!-- Opsi diisi otomatis dari daftar program -->
-          </select>
+          <select id="regPaket" required class="form-control"></select>
         </div>
 
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Rencana Periode Masuk *</label>
-          <select id="regPeriode" required
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/20 outline-none text-sm bg-white">
+          <select id="regPeriode" required class="form-control">
             <option value="Periode Tanggal 10 (Bulan Ini)">Periode Tanggal 10 (Bulan Ini)</option>
             <option value="Periode Tanggal 25 (Bulan Ini)">Periode Tanggal 25 (Bulan Ini)</option>
             <option value="Periode Tanggal 10 (Bulan Depan)">Periode Tanggal 10 (Bulan Depan)</option>
@@ -522,15 +941,15 @@
         </div>
 
         <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start space-x-2">
-          <i class="fa-solid fa-circle-info text-navy-800 mt-0.5"></i>
+          <i class="fa-solid fa-circle-info text-navy-800 mt-0-5"></i>
           <span>Data Anda akan langsung tercatat di sistem database kami dan Anda akan diarahkan ke WhatsApp Admin untuk konfirmasi kuota asrama/kelas.</span>
         </div>
 
         <div class="pt-2 flex items-center justify-end space-x-3">
-          <button type="button" onclick="closeRegisterModal()" class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+          <button type="button" onclick="closeRegisterModal()" class="px-4 py-2-5 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold bg-white cursor-pointer">
             Batal
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm flex items-center cursor-pointer">
+          <button type="submit" class="px-5 py-2-5 rounded-lg btn-emerald text-sm font-bold shadow-sm flex items-center cursor-pointer">
             <i class="fa-brands fa-whatsapp mr-2 text-base"></i> Kirim & Lanjut ke WhatsApp
           </button>
         </div>
@@ -541,14 +960,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL LOGIN ADMIN                                                     -->
   <!-- ===================================================================== -->
-  <div id="loginModal" class="fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
+  <div id="loginModal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+    <div class="modal-card-sm shadow-2xl border border-slate-200">
       <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
         <div class="flex items-center space-x-2">
           <i class="fa-solid fa-shield-halved text-rose-400"></i>
           <h3 class="font-bold text-base">Akses Panel Pengelola</h3>
         </div>
-        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white cursor-pointer">
+        <button onclick="closeLoginModal()" class="text-slate-400 cursor-pointer" style="background:none;border:none;">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
@@ -556,15 +975,13 @@
       <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">User ID</label>
-          <input type="text" id="adminUserId" required placeholder="Masukkan User ID"
-                 class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-navy-900 outline-none text-sm">
+          <input type="text" id="adminUserId" required placeholder="Masukkan User ID" class="form-control">
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Password</label>
-          <input type="password" id="adminPassword" required placeholder="••••••••"
-                 class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-navy-900 outline-none text-sm">
+          <input type="password" id="adminPassword" required placeholder="••••••••" class="form-control">
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition cursor-pointer">
+        <button type="submit" class="w-full py-2-5 rounded-lg btn-navy font-bold text-sm transition cursor-pointer">
           Masuk ke Dashboard
         </button>
       </form>
@@ -572,319 +989,24 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- PANEL ADMIN (DASHBOARD PENGELOLA TERINTEGRASI GOOGLE SHEETS)          -->
+  <!-- MODUL 2: DASHBOARD ADMIN (LAZY-MOUNTED SAAT ADMIN LOGIN)              -->
   <!-- ===================================================================== -->
-  <div id="adminView" class="hidden min-h-screen bg-slate-100">
-    
-    <!-- Admin Top Header -->
-    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center space-x-3">
-          <span class="px-2.5 py-1 rounded bg-maroon-800 text-xs font-bold uppercase tracking-wider">Admin Panel</span>
-          <h1 class="font-bold text-base sm:text-lg">Dashboard Pengelola — Mr Bean English Course</h1>
-        </div>
-        <div class="flex items-center space-x-3">
-          <button onclick="testSheetsConnection()" class="px-3 py-1.5 rounded bg-navy-800 hover:bg-navy-700 border border-slate-600 text-xs font-semibold flex items-center cursor-pointer">
-            <i class="fa-solid fa-plug-circle-check mr-1.5 text-sky-400"></i> Tes Koneksi
-          </button>
-          <button onclick="fetchDataFromSheets(true)" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center cursor-pointer">
-            <i class="fa-solid fa-rotate mr-1.5 text-emerald-400"></i> Refresh Data
-          </button>
-          <button onclick="logoutAdmin()" class="px-3.5 py-1.5 rounded bg-rose-700 hover:bg-rose-600 text-xs font-bold flex items-center cursor-pointer">
-            <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar ke Web Publik
-          </button>
-        </div>
-      </div>
-
-      <!-- Admin Navigation Tabs -->
-      <div class="bg-navy-950 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto space-x-1 py-2 text-xs sm:text-sm font-semibold">
-          <button onclick="switchAdminTab('pendaftar')" id="adminTabBtn-pendaftar" class="admin-tab-btn px-4 py-2 rounded-lg bg-maroon-800 text-white whitespace-nowrap cursor-pointer">
-            <i class="fa-solid fa-user-graduate mr-1.5"></i> Data Pendaftar (<span id="countPendaftar">0</span>)
-          </button>
-          <button onclick="switchAdminTab('programs')" id="adminTabBtn-programs" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 whitespace-nowrap cursor-pointer">
-            <i class="fa-solid fa-layer-group mr-1.5"></i> Kelola Paket Kursus
-          </button>
-          <button onclick="switchAdminTab('testimoni')" id="adminTabBtn-testimoni" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 whitespace-nowrap cursor-pointer">
-            <i class="fa-solid fa-comments mr-1.5"></i> Testimoni & FAQ
-          </button>
-          <button onclick="switchAdminTab('settings')" id="adminTabBtn-settings" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 whitespace-nowrap cursor-pointer">
-            <i class="fa-solid fa-gear mr-1.5"></i> Pengaturan Web & Logo
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Admin Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-      <!-- Peringatan jika SCRIPT_URL belum diisi -->
-      <div id="demoModeAlert" class="hidden mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm flex items-start space-x-3">
-        <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0.5"></i>
-        <div>
-          <p class="font-bold">Mode Simulasi Lokal Aktif (SCRIPT_URL belum diisi)</p>
-          <p class="text-xs mt-1">Perubahan saat ini hanya tersimpan di memori browser sementara. Untuk sinkronisasi permanen ke Google Sheets, masukkan URL Web App Google Apps Script Anda ke variabel <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono">SCRIPT_URL</code> di bagian atas file <code class="font-mono">index.html</code>.</p>
-        </div>
-      </div>
-
-      <!-- TAB 1: DATA CALON PENDAFTAR -->
-      <section id="adminSection-pendaftar" class="admin-section space-y-6">
-        <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
-          <div class="p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 class="text-lg font-bold text-navy-900">Daftar Calon Siswa Masuk</h2>
-              <p class="text-xs text-slate-500">Data otomatis masuk saat pengunjung mengisi formulir pendaftaran di halaman depan.</p>
-            </div>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-600">
-                  <th class="py-3.5 px-4">Tanggal Daftar</th>
-                  <th class="py-3.5 px-4">Nama Lengkap</th>
-                  <th class="py-3.5 px-4">Asal Kota</th>
-                  <th class="py-3.5 px-4">Paket Dipilih</th>
-                  <th class="py-3.5 px-4">Periode Masuk</th>
-                  <th class="py-3.5 px-4">No. WhatsApp</th>
-                  <th class="py-3.5 px-4 text-right">Aksi Cepat</th>
-                </tr>
-              </thead>
-              <tbody id="adminPendaftarTableBody" class="divide-y divide-slate-200">
-                <!-- Baris data pendaftar dirender via JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: KELOLA PAKET KURSUS (CRUD) -->
-      <section id="adminSection-programs" class="admin-section hidden space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Form Tambah / Edit Program -->
-          <div class="lg:col-span-4">
-            <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-6 sticky top-32">
-              <h3 id="programFormTitle" class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">
-                Tambah Paket Kursus Baru
-              </h3>
-              <form id="adminProgramForm" onsubmit="handleSaveProgram(event)" class="space-y-3.5">
-                <input type="hidden" id="progId">
-                
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Program</label>
-                  <select id="progKategori" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                    <option value="Offline">Offline (Kampung Inggris Pare)</option>
-                    <option value="Online">Online (Live Zoom)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Upload Foto Paket (Otomatis ke Google Drive)</label>
-                  <div class="flex items-center gap-3 mb-2">
-                    <img id="progGambarPreview" src="https://placehold.co/120x80/1e293b/ffffff?text=Foto" 
-                         referrerpolicy="no-referrer"
-                         onerror="this.src='https://placehold.co/120x80/1e293b/ffffff?text=Foto'"
-                         class="w-20 h-14 rounded-lg object-cover border border-slate-300 shrink-0 bg-slate-100">
-                    <input type="file" id="progFileInput" accept="image/*" onchange="handleProgramFileUpload(event)"
-                           class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-maroon-800 file:text-white hover:file:bg-maroon-700 cursor-pointer">
-                  </div>
-                  <input type="text" id="progGambar" required placeholder="URL Google Drive atau hasil upload otomatis..."
-                         oninput="document.getElementById('progGambarPreview').src = normalizeDriveUrl(this.value)"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono">
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Program</label>
-                  <input type="text" id="progNama" required placeholder="Contoh: Integrated Speaking 1 Bulan"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Durasi</label>
-                    <input type="text" id="progDurasi" required placeholder="1 Bulan"
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Harga</label>
-                    <input type="text" id="progHarga" required placeholder="Rp 1.450.000"
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Fasilitas (Pisahkan dengan koma)</label>
-                  <textarea id="progFasilitas" rows="3" required placeholder="Asrama English Area, Modul Belajar, Sertifikat Resmi"
-                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
-                </div>
-
-                <div class="pt-2 flex gap-2">
-                  <button type="submit" class="flex-1 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold cursor-pointer">
-                    <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Paket
-                  </button>
-                  <button type="button" onclick="resetProgramForm()" class="px-3 py-2.5 rounded-lg border border-slate-300 text-slate-600 text-xs font-semibold hover:bg-slate-50 cursor-pointer">
-                    Reset
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-
-          <!-- Daftar Paket Kursus -->
-          <div class="lg:col-span-8">
-            <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
-              <div class="p-5 border-b border-slate-200">
-                <h3 class="text-base font-bold text-navy-900">Daftar Semua Paket Kursus</h3>
-              </div>
-              <div id="adminProgramsList" class="divide-y divide-slate-200">
-                <!-- List program admin dirender via JS -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: KELOLA TESTIMONI & FAQ -->
-      <section id="adminSection-testimoni" class="admin-section hidden space-y-8">
-        <!-- Grid Testimoni -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-4 bg-white rounded-xl shadow-xs border border-slate-200 p-6 self-start">
-            <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Tambah Testimoni Alumni</h3>
-            <form onsubmit="handleSaveTestimonial(event)" class="space-y-3.5">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nama & Status Alumni</label>
-                <input type="text" id="testiNama" required placeholder="Contoh: Rina Wijaya (Mahasiswi UI)"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Rating (1 - 5)</label>
-                <select id="testiRating" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                  <option value="5">⭐⭐⭐⭐⭐ (5 - Sangat Puas)</option>
-                  <option value="4">⭐⭐⭐⭐ (4 - Puas)</option>
-                  <option value="3">⭐⭐⭐ (3 - Cukup)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Ulasan / Pengalaman</label>
-                <textarea id="testiUlasan" rows="3" required placeholder="Tuliskan pengalaman belajar siswa..."
-                          class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
-              </div>
-              <button type="submit" class="w-full py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold cursor-pointer">
-                Tambah Testimoni
-              </button>
-            </form>
-          </div>
-
-          <div class="lg:col-span-8 bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
-            <div class="p-5 border-b border-slate-200">
-              <h3 class="text-base font-bold text-navy-900">Daftar Testimoni Aktif</h3>
-            </div>
-            <div id="adminTestimonialsList" class="divide-y divide-slate-200"></div>
-          </div>
-        </div>
-
-        <!-- Grid FAQ -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-4 bg-white rounded-xl shadow-xs border border-slate-200 p-6 self-start">
-            <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Tambah Tanya Jawab (FAQ)</h3>
-            <form onsubmit="handleSaveFaq(event)" class="space-y-3.5">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Pertanyaan</label>
-                <input type="text" id="faqPertanyaan" required placeholder="Contoh: Apakah ada tes penempatan kelas?"
-                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Jawaban Lengkap</label>
-                <textarea id="faqJawaban" rows="3" required placeholder="Tuliskan jawaban informatif..."
-                          class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"></textarea>
-              </div>
-              <button type="submit" class="w-full py-2.5 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-white text-xs font-bold cursor-pointer">
-                Tambah FAQ
-              </button>
-            </form>
-          </div>
-
-          <div class="lg:col-span-8 bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
-            <div class="p-5 border-b border-slate-200">
-              <h3 class="text-base font-bold text-navy-900">Daftar FAQ Aktif</h3>
-            </div>
-            <div id="adminFaqList" class="divide-y divide-slate-200"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: PENGATURAN WEB & UPLOAD LOGO -->
-      <section id="adminSection-settings" class="admin-section hidden">
-        <div class="max-w-3xl bg-white rounded-xl shadow-xs border border-slate-200 p-6 sm:p-8">
-          <div class="pb-4 mb-6 border-b border-slate-200">
-            <h2 class="text-lg font-bold text-navy-900">Pengaturan Identitas Lembaga & Logo</h2>
-            <p class="text-xs text-slate-500 mt-1">Perubahan di sini akan langsung memperbarui tampilan header, footer, dan nomor WhatsApp tujuan pendaftaran.</p>
-          </div>
-
-          <form onsubmit="handleSaveSettings(event)" class="space-y-5">
-            <!-- Logo Upload & Preview -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-5">
-              <img id="settingsLogoPreview" src="https://placehold.co/120x120/0f172a/ffffff?text=MB" 
-                   referrerpolicy="no-referrer"
-                   onerror="this.src='https://placehold.co/120x120/0f172a/ffffff?text=MB'"
-                   alt="Preview Logo" class="w-20 h-20 rounded-xl object-cover border border-slate-300 bg-white shrink-0">
-              <div class="flex-1 w-full space-y-2">
-                <label class="block text-xs font-bold uppercase text-slate-700">Upload Logo Baru (Otomatis Tersimpan di Google Drive)</label>
-                <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoFileUpload(event)"
-                       class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-navy-900 file:text-white hover:file:bg-navy-800 cursor-pointer">
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-500 mt-2 mb-1">URL Google Drive Logo:</label>
-                  <input type="text" id="setLogoUrl" oninput="document.getElementById('settingsLogoPreview').src = normalizeDriveUrl(this.value)"
-                         class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono">
-                </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nama Lembaga</label>
-                <input type="text" id="setNamaLembaga" required
-                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nomor WhatsApp Admin (Format: 628...)</label>
-                <input type="text" id="setWaAdmin" required placeholder="6281234567890"
-                       class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Teks Sambutan WhatsApp Default</label>
-              <input type="text" id="setTeksSambutanWa" required
-                     class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm">
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Alamat Lengkap Sekretariat</label>
-              <textarea id="setAlamat" rows="2" required
-                        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
-            </div>
-
-            <div class="pt-2">
-              <button type="submit" class="px-6 py-3 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-white font-bold text-sm shadow-sm cursor-pointer">
-                <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Simpan Perubahan ke Google Sheets
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-    </main>
-  </div>
+  <div id="adminViewRoot" class="hidden min-h-screen bg-slate-100"></div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIC & STATE MANAGEMENT                                   -->
+  <!-- JAVASCRIPT ARCHITECTURE (TERPISAH: CORE/PWA, PUBLIC, & ADMIN MODULE)  -->
   <!-- ===================================================================== -->
   <script>
-    // State Aplikasi (Default Data siap pakai jika SCRIPT_URL belum diisi)
+    /**
+     * 1. MODUL DATA & SINKRONISASI LATAR BELAKANG (NO BLOCKING OVERLAY)
+     */
+    const CACHE_KEY = 'mrbean_course_cache_v2';
+    const PWA_CACHE_NAME = 'mrbean-pwa-shell-v2';
+
     let appState = {
       settings: {
         namaLembaga: 'MR BEAN ENGLISH COURSE',
-        logoUrl: 'https://placehold.co/120x120/0f172a/ffffff?text=MB',
+        logoUrl: 'https://placehold.co/120x120/0f172a/ffffff.webp?text=MB',
         waAdmin: '6281234567890',
         teksSambutanWa: 'Halo Admin Mr Bean English Course, saya tertarik mendaftar kursus bahasa Inggris.',
         alamat: 'Jl. Brawijaya No. 45, Kampung Inggris Pare, Kab. Kediri, Jawa Timur 64212'
@@ -893,47 +1015,47 @@
         {
           id: 'PRG-101', kategori: 'Offline', nama: 'Integrated Speaking (2 Minggu)', durasi: '2 Minggu (30 Pertemuan)', harga: 'Rp 850.000',
           fasilitas: 'Asrama English Area 24/7, Modul & Buku Panduan, 4x Pertemuan/Hari, Sertifikat Resmi, Gratis Penjemputan Stasiun Kediri',
-          gambar: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?fm=webp&auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'PRG-102', kategori: 'Offline', nama: 'Integrated Speaking (1 Bulan)', durasi: '1 Bulan (60 Pertemuan)', harga: 'Rp 1.450.000',
           fasilitas: 'Asrama English Area 24/7, Small Class (Maks 15 Siswa), Speaking & Pronunciation Intensive, Kaos Eksklusif, Sertifikat',
-          gambar: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fm=webp&auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'PRG-103', kategori: 'Offline', nama: 'English Master Program (3 Bulan)', durasi: '3 Bulan (180 Pertemuan)', harga: 'Rp 3.950.000',
           fasilitas: 'Garansi Bisa Speaking dari Nol, Asrama Camp VIP, Grammar + Speaking + TOEFL Prep, Outing Class, Sertifikat Resmi',
-          gambar: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?fm=webp&auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'PRG-104', kategori: 'Offline', nama: 'TOEFL ITP / Prediction Intensive', durasi: '1 Bulan', harga: 'Rp 1.650.000',
           fasilitas: 'Strategi Listening, Structure & Reading, Simulasi Tes Mingguan, Asrama Camp, Klinik Skor Target 550+, Sertifikat Resmi',
-          gambar: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?fm=webp&auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'PRG-105', kategori: 'Offline', nama: 'Holiday & Ramadhan Camp', durasi: '2 Minggu', harga: 'Rp 950.000',
           fasilitas: 'Program Khusus Liburan Sekolah/Kuliah, Asrama Nyaman, Wisata Edukasi Kampung Inggris, Fun Speaking Games, Sertifikat',
-          gambar: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?fm=webp&auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'PRG-201', kategori: 'Online', nama: 'Online Speaking Booster', durasi: '1 Bulan (20 Pertemuan)', harga: 'Rp 450.000',
           fasilitas: 'Live Zoom Interaktif, Tutor Standar Kampung Inggris, Grup Diskusi WA Harian, Rekaman Kelas, E-Certificate',
-          gambar: 'https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?fm=webp&auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'PRG-202', kategori: 'Online', nama: 'Private 1-on-1 Intensive', durasi: '1 Bulan (16 Pertemuan)', harga: 'Rp 1.200.000',
           fasilitas: 'Jadwal Fleksibel Sesuai Siswa, Materi Custom (Interview Kerja/Beasiswa/Conversation), Feedback Personal, E-Certificate',
-          gambar: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?fm=webp&auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'PRG-203', kategori: 'Online', nama: 'Weekend Class Karyawan & Mahasiswa', durasi: '1 Bulan (8 Pertemuan)', harga: 'Rp 350.000',
           fasilitas: 'Kelas Sabtu & Minggu (Malam/Pagi), Fokus Praktik Komunikasi Profesional, Modul PDF, E-Certificate',
-          gambar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?fm=webp&auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'PRG-204', kategori: 'Online', nama: 'Online TOEFL Preparation', durasi: '1 Bulan (20 Pertemuan)', harga: 'Rp 550.000',
           fasilitas: 'Bedah Soal TOEFL Lengkap, 4x Try Out Online Sistem CBT, Trik Cepat Menjawab Structure, E-Certificate',
-          gambar: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80'
+          gambar: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?fm=webp&auto=format&fit=crop&w=800&q=80'
         }
       ],
       testimonials: [
@@ -952,25 +1074,96 @@
 
     let activeProgramTab = 'Offline';
     let isAdminLoggedIn = false;
-    const CACHE_KEY = 'mrbean_course_cache_v1';
+    let isAdminMounted = false;
+    let lastRenderedHash = '';
 
     // =========================================================================
-    // INISIALISASI HALAMAN (STALE-WHILE-REVALIDATE / CACHE-FIRST 0ms)
+    // 2. INISIALISASI INSTAN (TAMPILKAN LANGSUNG -> FETCH DI LATAR BELAKANG)
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       initIndonesianDate();
-      
-      // 1. Muat cache dari localStorage secara instan (0ms) tanpa layar loading
-      const hasCache = loadFromCache();
+      initPWACaching();
+
+      // Langkah 1: Muat dari cache lokal atau data bawaan (0ms, tanpa loading overlay)
+      loadFromCache();
       renderAllPublicUI();
 
-      // 2. Revalidate di latar belakang dari Google Apps Script (Single Batch Fetch)
+      // Langkah 2: Hubungi Google Sheets di latar belakang tanpa menutupi layar
       if (SCRIPT_URL && SCRIPT_URL.trim() !== "") {
-        fetchDataFromSheets(false, !hasCache);
-      } else {
-        document.getElementById('demoModeAlert').classList.remove('hidden');
+        fetchDataFromSheets(false);
       }
     });
+
+    function initIndonesianDate() {
+      const now = new Date();
+      const formatted = now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('currentDateDisplay').textContent = formatted;
+      document.getElementById('copyrightYear').textContent = now.getFullYear();
+    }
+
+    /**
+     * PWA Manifest & Cache API + Service Worker (Stale-While-Revalidate)
+     */
+    function initPWACaching() {
+      try {
+        // 1. Dynamic Web App Manifest
+        const manifest = {
+          name: 'Mr Bean English Course',
+          short_name: 'Mr Bean Course',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FFFFFF',
+          theme_color: '#0F172A',
+          icons: [{
+            src: 'https://placehold.co/192x192/0f172a/ffffff.png?text=MB',
+            sizes: '192x192',
+            type: 'image/png'
+          }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+
+        // 2. Cache API untuk menyimpan shell HTML saat ini agar kunjungan berikutnya instan
+        if ('caches' in window && window.location.protocol.startsWith('http')) {
+          caches.open(PWA_CACHE_NAME).then(cache => {
+            cache.add(window.location.href).catch(() => {});
+          }).catch(() => {});
+        }
+
+        // 3. Service Worker pendaftaran aman (jika origin mendukung SW)
+        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+          const swCode = `
+            const CACHE_NAME = '${PWA_CACHE_NAME}';
+            self.addEventListener('install', e => self.skipWaiting());
+            self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', e => {
+              if (e.request.method !== 'GET') return;
+              if (e.request.url.includes('script.google.com')) return;
+              e.respondWith(
+                caches.open(CACHE_NAME).then(cache =>
+                  cache.match(e.request).then(cached => {
+                    const networkFetch = fetch(e.request).then(res => {
+                      if (res && res.status === 200) cache.put(e.request, res.clone());
+                      return res;
+                    }).catch(() => cached);
+                    return cached || networkFetch;
+                  })
+                )
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {
+            // Abaikan secara halus jika berjalan di sandboxed iframe yang membatasi blob SW
+          });
+        }
+      } catch (e) {
+        // Fallback aman ke localStorage cache
+      }
+    }
 
     function loadFromCache() {
       try {
@@ -985,82 +1178,35 @@
           if (Array.isArray(cached.pendaftar)) appState.pendaftar = cached.pendaftar;
           return true;
         }
-      } catch (e) {
-        console.warn('Cache read error:', e);
-      }
+      } catch (e) {}
       return false;
     }
 
     function saveToCache() {
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn('Cache write error (kemungkinan kuota penuh):', e);
-      }
+      } catch (e) {}
     }
 
     function updateSyncBadge(statusText, isSyncing = false) {
       const badge = document.getElementById('syncStatusBadge');
       if (!badge) return;
-      if (isSyncing) {
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping mr-1.5"></span> ${escapeHtml(statusText)}`;
-      } else {
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5"></span> ${escapeHtml(statusText)}`;
-      }
+      const dotColor = isSyncing ? '#FBBF24' : '#34D399';
+      badge.innerHTML = `<span style="width:6px;height:6px;border-radius:9999px;background:${dotColor};margin-right:6px;"></span> ${escapeHtml(statusText)}`;
     }
 
-    function initIndonesianDate() {
-      const now = new Date();
-      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      const formatted = now.toLocaleDateString('id-ID', options);
-      document.getElementById('currentDateDisplay').textContent = formatted;
-      document.getElementById('copyrightYear').textContent = now.getFullYear();
-    }
-
-    // =========================================================================
-    // KOMUNIKASI API GOOGLE APPS SCRIPT (SINGLE BATCH FETCH & BACKGROUND SYNC)
-    // =========================================================================
-    async function testSheetsConnection() {
-      if (!SCRIPT_URL || SCRIPT_URL.trim() === "") {
-        showToast('SCRIPT_URL masih kosong!', 'error');
-        return;
-      }
-      setLoading(true, 'Menguji koneksi ke server...');
-      try {
-        const res = await fetch(SCRIPT_URL + '?action=ping&t=' + Date.now(), {
-          method: 'GET',
-          redirect: 'follow',
-          cache: 'no-store'
-        });
-        const text = await res.text();
-        try {
-          const json = JSON.parse(text);
-          if (json.status === 'success') {
-            showToast('BERHASIL! Terhubung ke server database.', 'success');
-          } else {
-            showToast('Server merespons error: ' + json.message, 'error');
-          }
-        } catch (parseErr) {
-          showToast('Gagal: Server mengembalikan halaman HTML (Pastikan Deploy -> Who has access = Anyone).', 'error');
-        }
-      } catch (err) {
-        showToast('Gagal terhubung ke server: ' + err.message, 'error');
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    async function fetchDataFromSheets(showToastAfter = false, showOverlayLoader = false) {
+    /**
+     * Single Batch Fetch di Latar Belakang (Tanpa Blocking Overlay)
+     */
+    async function fetchDataFromSheets(showToastAfter = false) {
       if (!SCRIPT_URL || SCRIPT_URL.trim() === "") {
         if (showToastAfter) showToast('SCRIPT_URL belum diatur. Menggunakan data bawaan.', 'info');
         return;
       }
 
-      updateSyncBadge('Menyinkronkan...', true);
-      if (showOverlayLoader) setLoading(true, 'Sedang mengambil data...');
+      updateSyncBadge('Sinkronisasi latar belakang...', true);
 
       try {
-        // Single Batch Fetch: 1 request mengambil seluruh data (Settings, Programs, Testimonials, FAQ, Pendaftar)
         const separator = SCRIPT_URL.includes('?') ? '&' : '?';
         const response = await fetch(SCRIPT_URL + separator + 't=' + Date.now(), {
           method: 'GET',
@@ -1068,52 +1214,47 @@
           cache: 'no-store'
         });
         const rawText = await response.text();
-        let result;
-        try {
-          result = JSON.parse(rawText);
-        } catch (e) {
-          throw new Error('Respons bukan JSON. Pastikan akses Web App diatur ke "Siapa saja (Anyone)".');
-        }
-        
+        const result = JSON.parse(rawText);
+
         if (result.status === 'success') {
           if (result.settings && Object.keys(result.settings).length > 0) {
             appState.settings = { ...appState.settings, ...result.settings };
           }
-          if (result.programs && result.programs.length > 0) {
+          if (Array.isArray(result.programs) && result.programs.length > 0) {
             appState.programs = result.programs;
           }
-          if (result.testimonials && result.testimonials.length > 0) {
+          if (Array.isArray(result.testimonials) && result.testimonials.length > 0) {
             appState.testimonials = result.testimonials;
           }
-          if (result.faq && result.faq.length > 0) {
+          if (Array.isArray(result.faq) && result.faq.length > 0) {
             appState.faq = result.faq;
           }
-          if (result.pendaftar) {
+          if (Array.isArray(result.pendaftar)) {
             appState.pendaftar = result.pendaftar;
           }
 
-          // Simpan pembaruan ke localStorage & perbarui tampilan
-          saveToCache();
-          renderAllPublicUI();
-          if (isAdminLoggedIn) renderAllAdminUI();
+          // Smart Diffing: Hanya perbarui cache & DOM jika data benar-benar berubah
+          const newHash = JSON.stringify(appState);
+          if (newHash !== lastRenderedHash) {
+            saveToCache();
+            renderAllPublicUI();
+            if (isAdminLoggedIn && window.AdminModule) {
+              window.AdminModule.renderAll();
+            }
+          }
+
           updateSyncBadge('Sistem Online', false);
           if (showToastAfter) showToast('Data berhasil disinkronkan!', 'success');
         } else {
-          updateSyncBadge('Mode Offline/Cache', false);
-          if (showToastAfter || showOverlayLoader) showToast('Gagal memuat data: ' + result.message, 'error');
+          updateSyncBadge('Mode Cache Aktif', false);
+          if (showToastAfter) showToast('Gagal memuat data: ' + result.message, 'error');
         }
       } catch (err) {
-        console.error('Fetch Error:', err);
         updateSyncBadge('Mode Cache Lokal', false);
-        if (showToastAfter || showOverlayLoader) showToast('Koneksi Error: ' + err.message, 'error');
-      } finally {
-        if (showOverlayLoader) setLoading(false);
+        if (showToastAfter) showToast('Koneksi gagal: ' + err.message, 'error');
       }
     }
 
-    /**
-     * Pengiriman POST di latar belakang dengan keepalive: true (Optimistic UI)
-     */
     function postToSheetsBackground(payload, onSuccessCallback = null) {
       if (!SCRIPT_URL || SCRIPT_URL.trim() === "") {
         return Promise.resolve({ status: 'local_only' });
@@ -1138,30 +1279,30 @@
         }
         return result;
       })
-      .catch(err => {
-        console.error('Background Post Error:', err);
+      .catch(() => {
         updateSyncBadge('Sistem Online', false);
-        return { status: 'error', message: err.toString() };
+        return { status: 'error' };
       });
     }
 
     // =========================================================================
-    // RENDERING PANEL PUBLIK (HALAMAN DEPAN)
+    // 3. MODUL PANEL PUBLIK
     // =========================================================================
     function renderAllPublicUI() {
+      lastRenderedHash = JSON.stringify(appState);
       const s = appState.settings;
-      const logoSrc = normalizeDriveUrl(s.logoUrl) || 'https://placehold.co/120x120/0f172a/ffffff?text=MB';
-      
+      const logoSrc = normalizeDriveUrl(s.logoUrl) || 'https://placehold.co/120x120/0f172a/ffffff.webp?text=MB';
+
       const headerLogo = document.getElementById('headerLogo');
       const footerLogo = document.getElementById('footerLogo');
-      if (headerLogo) headerLogo.src = logoSrc;
-      if (footerLogo) footerLogo.src = logoSrc;
+      if (headerLogo && headerLogo.src !== logoSrc) headerLogo.src = logoSrc;
+      if (footerLogo && footerLogo.src !== logoSrc) footerLogo.src = logoSrc;
 
       const namaLembaga = s.namaLembaga || 'MR BEAN ENGLISH COURSE';
       document.getElementById('headerInstitutionName').textContent = namaLembaga;
       document.getElementById('footerInstitutionName').textContent = namaLembaga;
       document.getElementById('copyrightName').textContent = namaLembaga;
-      
+
       document.getElementById('footerAddress').innerHTML = `<i class="fa-solid fa-location-dot text-rose-400 mr-2"></i> ${escapeHtml(s.alamat || '')}`;
       document.getElementById('footerWaNumber').textContent = '+' + String(s.waAdmin || '6281234567890').replace(/\D/g, '');
 
@@ -1178,8 +1319,10 @@
       const banner = document.getElementById('categoryBanner');
 
       if (category === 'Offline') {
-        btnOffline.className = 'px-5 py-2.5 rounded-md text-sm font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer';
-        btnOnline.className = 'px-5 py-2.5 rounded-md text-sm font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer';
+        btnOffline.style.backgroundColor = 'var(--navy-900)';
+        btnOffline.style.color = '#FFFFFF';
+        btnOnline.style.backgroundColor = 'transparent';
+        btnOnline.style.color = 'var(--slate-700)';
         banner.innerHTML = `
           <div class="text-sm text-slate-700">
             <strong class="text-navy-900">Program Offline Kampung Inggris Pare:</strong> Sudah termasuk fasilitas Asrama English Area, modul pembelajaran, dan sertifikat resmi.
@@ -1189,8 +1332,10 @@
           </span>
         `;
       } else {
-        btnOnline.className = 'px-5 py-2.5 rounded-md text-sm font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer';
-        btnOffline.className = 'px-5 py-2.5 rounded-md text-sm font-bold transition text-slate-700 hover:text-navy-900 cursor-pointer';
+        btnOnline.style.backgroundColor = 'var(--navy-900)';
+        btnOnline.style.color = '#FFFFFF';
+        btnOffline.style.backgroundColor = 'transparent';
+        btnOffline.style.color = 'var(--slate-700)';
         banner.innerHTML = `
           <div class="text-sm text-slate-700">
             <strong class="text-navy-900">Program Online Live Interaktif (Zoom):</strong> Belajar fleksibel dari mana saja dengan metode interaktif & E-Certificate resmi.
@@ -1213,24 +1358,23 @@
       }
 
       grid.innerHTML = filtered.map(prog => {
-        const fasilitasList = String(prog.fasilitas || '')
-          .split(',')
-          .map(f => f.trim())
-          .filter(Boolean);
-        const imgSrc = normalizeDriveUrl(prog.gambar) || 'https://placehold.co/800x500/0f172a/ffffff?text=Mr+Bean+Course';
+        const fasilitasList = String(prog.fasilitas || '').split(',').map(f => f.trim()).filter(Boolean);
+        const imgSrc = optimizeWebpUrl(normalizeDriveUrl(prog.gambar)) || 'https://placehold.co/800x500/0f172a/ffffff.webp?text=Mr+Bean+Course';
 
         return `
-          <div class="bg-white rounded-xl border border-slate-200 shadow-xs hover:shadow-md transition flex flex-col overflow-hidden group">
-            <div class="relative h-48 overflow-hidden bg-slate-100">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-xs card-hover transition flex flex-col overflow-hidden">
+            <div class="relative overflow-hidden bg-slate-100" style="height:12rem;">
               <img src="${escapeHtml(imgSrc)}" 
                    referrerpolicy="no-referrer"
-                   onerror="this.src='https://placehold.co/800x500/0f172a/ffffff?text=Mr+Bean+Course'"
+                   loading="lazy"
+                   decoding="async"
+                   onerror="this.src='https://placehold.co/800x500/0f172a/ffffff.webp?text=Mr+Bean+Course'"
                    alt="${escapeHtml(prog.nama)}" 
-                   class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider ${prog.kategori === 'Online' ? 'bg-navy-800 text-white' : 'bg-maroon-800 text-white'}">
+                   class="program-img card-zoom-img">
+              <span class="absolute top-3 left-3 px-2-5 py-1 rounded text-11 font-bold uppercase tracking-wider text-white ${prog.kategori === 'Online' ? 'bg-navy-800' : 'bg-maroon-800'}">
                 ${escapeHtml(prog.kategori)}
               </span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-navy-950/85 text-white text-xs font-semibold backdrop-blur-xs">
+              <span class="absolute bottom-3 right-3 px-2-5 py-1 rounded text-white text-xs font-semibold" style="background:rgba(9,13,22,0.85);">
                 <i class="fa-regular fa-clock mr-1 text-rose-400"></i> ${escapeHtml(prog.durasi)}
               </span>
             </div>
@@ -1242,7 +1386,7 @@
                 <span class="text-2xl font-extrabold text-maroon-800">${escapeHtml(prog.harga)}</span>
               </div>
 
-              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-6 flex-1">
+              <ul class="space-y-2 text-xs sm-text-sm text-slate-600 mb-6 flex-1" style="list-style:none;">
                 ${fasilitasList.map(item => `
                   <li class="flex items-start space-x-2">
                     <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
@@ -1252,7 +1396,7 @@
               </ul>
 
               <button onclick="openRegisterModal('${escapeHtml(prog.nama)} (${escapeHtml(prog.kategori)})')" 
-                      class="w-full py-3 rounded-lg bg-navy-900 hover:bg-maroon-800 text-white font-bold text-sm transition flex items-center justify-center cursor-pointer">
+                      class="w-full py-3 rounded-lg btn-navy font-bold text-sm transition flex items-center justify-center cursor-pointer">
                 <i class="fa-brands fa-whatsapp mr-2 text-base text-emerald-400"></i> Daftar Paket Ini
               </button>
             </div>
@@ -1278,7 +1422,7 @@
               <p class="text-sm text-slate-700 italic leading-relaxed mb-4">"${escapeHtml(t.ulasan)}"</p>
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold text-xs shrink-0">
+              <div class="avatar-circle bg-navy-900 text-white font-bold text-xs shrink-0">
                 ${escapeHtml(String(t.nama || 'A').charAt(0).toUpperCase())}
               </div>
               <div class="text-xs font-bold text-navy-900">${escapeHtml(t.nama)}</div>
@@ -1298,9 +1442,9 @@
       container.innerHTML = appState.faq.map((item, idx) => `
         <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
           <button type="button" onclick="toggleFaqItem(${idx})" 
-                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-slate-50 transition cursor-pointer">
-            <span class="font-bold text-sm sm:text-base text-navy-900">${escapeHtml(item.pertanyaan)}</span>
-            <i id="faqIcon-${idx}" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform duration-200"></i>
+                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white transition cursor-pointer" style="border:none;">
+            <span class="font-bold text-sm sm-text-base text-navy-900">${escapeHtml(item.pertanyaan)}</span>
+            <i id="faqIcon-${idx}" class="fa-solid fa-chevron-down text-slate-500 text-xs transition"></i>
           </button>
           <div id="faqAnswer-${idx}" class="hidden px-5 py-4 text-sm text-slate-600 leading-relaxed border-t border-slate-200 bg-slate-50">
             ${escapeHtml(item.jawaban)}
@@ -1322,9 +1466,6 @@
       document.getElementById('mobileMenu').classList.toggle('hidden');
     }
 
-    // =========================================================================
-    // MODAL PENDAFTARAN & WHATSAPP
-    // =========================================================================
     function populateProgramSelectOptions() {
       const select = document.getElementById('regPaket');
       if (!select) return;
@@ -1362,9 +1503,8 @@
       window.open(`https://wa.me/${waAdmin}?text=${encodeURIComponent(greeting)}`, '_blank');
     }
 
-    async function handleRegistrationSubmit(e) {
+    function handleRegistrationSubmit(e) {
       e.preventDefault();
-      
       const nama = document.getElementById('regNama').value.trim();
       const noHp = document.getElementById('regNoHp').value.trim();
       const asalKota = document.getElementById('regAsalKota').value.trim();
@@ -1377,52 +1517,34 @@
       }
 
       const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
-      const newReg = {
+      appState.pendaftar.unshift({
         id: 'REG-' + Date.now(),
         tanggalDaftar: nowStr,
-        nama,
-        asalKota,
-        paket,
-        periode,
-        noHp
-      };
-
-      // 1. Optimistic UI: Langsung simpan ke state & localStorage
-      appState.pendaftar.unshift(newReg);
+        nama, asalKota, paket, periode, noHp
+      });
       saveToCache();
-      if (isAdminLoggedIn) renderAllAdminUI();
+      if (isAdminLoggedIn && window.AdminModule) window.AdminModule.renderAll();
 
       closeRegisterModal();
       document.getElementById('registrationForm').reset();
       showToast('Data pendaftaran dicatat! Membuka WhatsApp Admin...', 'success');
 
-      // 2. Kirim ke Google Sheets di latar belakang (keepalive: true)
-      postToSheetsBackground({
-        action: 'register',
-        nama,
-        noHp,
-        asalKota,
-        paket,
-        periode
-      });
+      postToSheetsBackground({ action: 'register', nama, noHp, asalKota, paket, periode });
 
-      // 3. Langsung buka WhatsApp Admin seketika tanpa menunggu server
       const waAdmin = String(appState.settings.waAdmin || '6281234567890').replace(/\D/g, '');
       const pesanWa = `Halo Admin *${appState.settings.namaLembaga || 'Mr Bean English Course'}*,\n\nSaya telah mengisi formulir pendaftaran online dengan data berikut:\n• *Nama Lengkap:* ${nama}\n• *Asal Kota:* ${asalKota}\n• *No. WhatsApp:* ${noHp}\n• *Paket Pilihan:* ${paket}\n• *Periode Masuk:* ${periode}\n\nMohon informasi konfirmasi kuota kelas & asrama. Terima kasih.`;
-      const waUrl = `https://wa.me/${waAdmin}?text=${encodeURIComponent(pesanWa)}`;
-      window.open(waUrl, '_blank');
+      window.open(`https://wa.me/${waAdmin}?text=${encodeURIComponent(pesanWa)}`, '_blank');
     }
 
     // =========================================================================
-    // LOGIN & PANEL ADMIN (DASHBOARD PENGELOLA)
+    // 4. MODUL DASHBOARD ADMIN TERPISAH (LAZY-INITIALIZED SAAT LOGIN)
     // =========================================================================
     function openLoginModal() {
       const modal = document.getElementById('loginModal');
       if (!modal) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      const userInput = document.getElementById('adminUserId');
-      if (userInput) userInput.focus();
+      document.getElementById('adminUserId').focus();
     }
 
     function closeLoginModal() {
@@ -1443,395 +1565,636 @@
         document.getElementById('adminUserId').value = '';
         document.getElementById('adminPassword').value = '';
         document.getElementById('publicView').classList.add('hidden');
-        document.getElementById('adminView').classList.remove('hidden');
+
+        // Lazy-Mount Dashboard Admin hanya saat dibutuhkan
+        if (!isAdminMounted) {
+          AdminModule.mount();
+          isAdminMounted = true;
+        }
+        document.getElementById('adminViewRoot').classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        renderAllAdminUI();
-        switchAdminTab('pendaftar');
+        AdminModule.renderAll();
+        AdminModule.switchTab('pendaftar');
         showToast('Berhasil masuk ke Dashboard Admin.', 'success');
       } else {
         showToast('User ID atau Password salah! (Default: admin / pare123)', 'error');
       }
     }
 
-    function logoutAdmin() {
-      isAdminLoggedIn = false;
-      document.getElementById('adminView').classList.add('hidden');
-      document.getElementById('publicView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      renderAllPublicUI();
-      showToast('Anda telah keluar dari Panel Admin.', 'info');
-    }
-
-    function switchAdminTab(tabName) {
-      document.querySelectorAll('.admin-section').forEach(sec => sec.classList.add('hidden'));
-      const activeSection = document.getElementById('adminSection-' + tabName);
-      if (activeSection) activeSection.classList.remove('hidden');
-
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-        btn.className = 'admin-tab-btn px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 whitespace-nowrap cursor-pointer';
-      });
-      const activeBtn = document.getElementById('adminTabBtn-' + tabName);
-      if (activeBtn) {
-        activeBtn.className = 'admin-tab-btn px-4 py-2 rounded-lg bg-maroon-800 text-white whitespace-nowrap cursor-pointer';
-      }
-    }
-
-    function renderAllAdminUI() {
-      renderAdminPendaftar();
-      renderAdminPrograms();
-      renderAdminTestimonials();
-      renderAdminFaq();
-      populateAdminSettingsForm();
-    }
-
-    function renderAdminPendaftar() {
-      const tbody = document.getElementById('adminPendaftarTableBody');
-      const countEl = document.getElementById('countPendaftar');
-      const list = appState.pendaftar || [];
-      if (countEl) countEl.textContent = list.length;
-
-      if (!tbody) return;
-      if (list.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-8 text-center text-slate-500 text-sm">
-              Belum ada data calon siswa yang mendaftar.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = list.map(item => {
-        const cleanPhone = String(item.noHp || '').replace(/^'/, '').replace(/\D/g, '');
-        const waPhone = cleanPhone.startsWith('0') ? '62' + cleanPhone.slice(1) : cleanPhone;
-        const waLink = `https://wa.me/${waPhone}?text=${encodeURIComponent('Halo ' + (item.nama || '') + ', kami dari Admin Mr Bean English Course menindaklanjuti pendaftaran Anda untuk paket ' + (item.paket || '') + '.')}`;
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(item.tanggalDaftar || '-')}</td>
-            <td class="py-3 px-4 font-bold text-navy-900">${escapeHtml(item.nama || '-')}</td>
-            <td class="py-3 px-4 text-slate-700">${escapeHtml(item.asalKota || '-')}</td>
-            <td class="py-3 px-4 text-xs font-semibold text-maroon-800">${escapeHtml(item.paket || '-')}</td>
-            <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(item.periode || '-')}</td>
-            <td class="py-3 px-4 text-xs font-mono text-slate-700">${escapeHtml(String(item.noHp || '-').replace(/^'/, ''))}</td>
-            <td class="py-3 px-4 text-right whitespace-nowrap">
-              <a href="${waLink}" target="_blank" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                <i class="fa-brands fa-whatsapp mr-1.5"></i> Hubungi
-              </a>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderAdminPrograms() {
-      const listEl = document.getElementById('adminProgramsList');
-      if (!listEl) return;
-      const programs = appState.programs || [];
-
-      if (programs.length === 0) {
-        listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada paket kursus.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = programs.map(p => {
-        const imgSrc = normalizeDriveUrl(p.gambar) || 'https://placehold.co/120x80/0f172a/ffffff?text=Foto';
-        return `
-          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50">
-            <div class="flex items-start space-x-3.5">
-              <img src="${escapeHtml(imgSrc)}" referrerpolicy="no-referrer"
-                   onerror="this.src='https://placehold.co/120x80/0f172a/ffffff?text=Foto'"
-                   class="w-16 h-12 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${p.kategori === 'Online' ? 'bg-sky-100 text-navy-900' : 'bg-rose-100 text-maroon-800'}">
-                    ${escapeHtml(p.kategori)}
-                  </span>
-                  <span class="text-xs text-slate-500">${escapeHtml(p.durasi)}</span>
-                </div>
-                <h4 class="font-bold text-sm text-navy-900 mt-0.5">${escapeHtml(p.nama)}</h4>
-                <p class="text-xs font-extrabold text-maroon-800">${escapeHtml(p.harga)}</p>
+    const AdminModule = {
+      mount() {
+        const root = document.getElementById('adminViewRoot');
+        root.innerHTML = `
+          <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30">
+            <div class="container-main py-3-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center space-x-3">
+                <span class="px-2-5 py-1 rounded bg-maroon-800 text-xs font-bold uppercase tracking-wider">Admin Panel</span>
+                <h1 class="font-bold text-base sm-text-lg">Dashboard Pengelola — Mr Bean English Course</h1>
+              </div>
+              <div class="flex items-center space-x-3">
+                <button onclick="AdminModule.testConnection()" class="px-3 py-1-5 rounded bg-navy-800 border border-slate-600 text-xs font-semibold flex items-center text-white cursor-pointer">
+                  <i class="fa-solid fa-plug-circle-check mr-1-5 text-sky-400"></i> Tes Koneksi
+                </button>
+                <button onclick="fetchDataFromSheets(true)" class="px-3 py-1-5 rounded bg-slate-800 text-xs font-semibold flex items-center text-white cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-rotate mr-1-5 text-emerald-400"></i> Refresh Data
+                </button>
+                <button onclick="AdminModule.logout()" class="px-3-5 py-1-5 rounded bg-rose-700 text-xs font-bold flex items-center text-white cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-right-from-bracket mr-1-5"></i> Keluar ke Web Publik
+                </button>
               </div>
             </div>
-            <div class="flex items-center space-x-2 shrink-0 self-end sm:self-center">
-              <button onclick="editProgram('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold cursor-pointer">
-                <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
-              </button>
-              <button onclick="deleteProgram('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
-                <i class="fa-solid fa-trash mr-1"></i> Hapus
-              </button>
+
+            <div class="bg-navy-950 border-t border-slate-800">
+              <div class="container-main flex overflow-x-auto space-x-1 py-2 text-xs sm-text-sm font-semibold">
+                <button onclick="AdminModule.switchTab('pendaftar')" id="adminTabBtn-pendaftar" class="admin-tab-btn px-4 py-2 rounded-lg bg-maroon-800 text-white whitespace-nowrap cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-user-graduate mr-1-5"></i> Data Pendaftar (<span id="countPendaftar">0</span>)
+                </button>
+                <button onclick="AdminModule.switchTab('programs')" id="adminTabBtn-programs" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 whitespace-nowrap cursor-pointer" style="border:none;background:transparent;">
+                  <i class="fa-solid fa-layer-group mr-1-5"></i> Kelola Paket Kursus
+                </button>
+                <button onclick="AdminModule.switchTab('testimoni')" id="adminTabBtn-testimoni" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 whitespace-nowrap cursor-pointer" style="border:none;background:transparent;">
+                  <i class="fa-solid fa-comments mr-1-5"></i> Testimoni & FAQ
+                </button>
+                <button onclick="AdminModule.switchTab('settings')" id="adminTabBtn-settings" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 whitespace-nowrap cursor-pointer" style="border:none;background:transparent;">
+                  <i class="fa-solid fa-gear mr-1-5"></i> Pengaturan Web & Logo
+                </button>
+              </div>
             </div>
-          </div>
+          </header>
+
+          <main class="container-main py-8">
+            <div id="demoModeAlert" class="${SCRIPT_URL && SCRIPT_URL.trim() !== '' ? 'hidden' : ''} mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm flex items-start space-x-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0-5"></i>
+              <div>
+                <p class="font-bold">Mode Simulasi Lokal Aktif (SCRIPT_URL belum diisi)</p>
+                <p class="text-xs mt-1">Masukkan URL Web App Google Apps Script Anda ke variabel <code class="bg-amber-100 px-2 py-0-5 rounded font-mono">SCRIPT_URL</code> di file <code class="font-mono">index.html</code>.</p>
+              </div>
+            </div>
+
+            <!-- TAB 1: PENDAFTAR -->
+            <section id="adminSection-pendaftar" class="admin-section space-y-6">
+              <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
+                <div class="p-6 border-b border-slate-200">
+                  <h2 class="text-lg font-bold text-navy-900">Daftar Calon Siswa Masuk</h2>
+                  <p class="text-xs text-slate-500">Data otomatis masuk saat pengunjung mengisi formulir pendaftaran di halaman depan.</p>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Tanggal Daftar</th>
+                        <th>Nama Lengkap</th>
+                        <th>Asal Kota</th>
+                        <th>Paket Dipilih</th>
+                        <th>Periode Masuk</th>
+                        <th>No. WhatsApp</th>
+                        <th class="text-right">Aksi Cepat</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminPendaftarTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 2: PROGRAMS -->
+            <section id="adminSection-programs" class="admin-section hidden space-y-6">
+              <div class="grid grid-cols-1 lg-grid-cols-12 gap-6">
+                <div class="lg-col-span-4">
+                  <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-6">
+                    <h3 id="programFormTitle" class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Tambah Paket Kursus Baru</h3>
+                    <form id="adminProgramForm" onsubmit="AdminModule.saveProgram(event)" class="space-y-3-5">
+                      <input type="hidden" id="progId">
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Program</label>
+                        <select id="progKategori" required class="form-control">
+                          <option value="Offline">Offline (Kampung Inggris Pare)</option>
+                          <option value="Online">Online (Live Zoom)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Upload Foto WebP (Otomatis ke Google Drive)</label>
+                        <div class="flex items-center gap-3 mb-2">
+                          <img id="progGambarPreview" src="https://placehold.co/120x80/1e293b/ffffff.webp?text=WebP" referrerpolicy="no-referrer" style="width:5rem;height:3.5rem;object-fit:cover;" class="rounded-lg border border-slate-300 shrink-0 bg-slate-100">
+                          <input type="file" id="progFileInput" accept="image/*" onchange="AdminModule.uploadProgramPhoto(event)" class="file-input file-input-maroon">
+                        </div>
+                        <input type="text" id="progGambar" required placeholder="URL Google Drive atau hasil konversi WebP..." oninput="document.getElementById('progGambarPreview').src = normalizeDriveUrl(this.value)" class="form-control text-xs font-mono">
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Program</label>
+                        <input type="text" id="progNama" required placeholder="Contoh: Integrated Speaking 1 Bulan" class="form-control">
+                      </div>
+                      <div class="grid grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs font-bold text-slate-700 mb-1">Durasi</label>
+                          <input type="text" id="progDurasi" required placeholder="1 Bulan" class="form-control">
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold text-slate-700 mb-1">Harga</label>
+                          <input type="text" id="progHarga" required placeholder="Rp 1.450.000" class="form-control">
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Fasilitas (Pisahkan dengan koma)</label>
+                        <textarea id="progFasilitas" rows="3" required placeholder="Asrama English Area, Modul Belajar, Sertifikat Resmi" class="form-control"></textarea>
+                      </div>
+                      <div class="pt-2 flex gap-2">
+                        <button type="submit" class="flex-1 py-2-5 rounded-lg btn-navy text-xs font-bold cursor-pointer">
+                          <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Paket
+                        </button>
+                        <button type="button" onclick="AdminModule.resetProgramForm()" class="px-3 py-2-5 rounded-lg border border-slate-300 text-slate-600 text-xs font-semibold bg-white cursor-pointer">Reset</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+                <div class="lg-col-span-8">
+                  <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
+                    <div class="p-5 border-b border-slate-200">
+                      <h3 class="text-base font-bold text-navy-900">Daftar Semua Paket Kursus</h3>
+                    </div>
+                    <div id="adminProgramsList" class="divide-y"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 3: TESTIMONI & FAQ -->
+            <section id="adminSection-testimoni" class="admin-section hidden space-y-8">
+              <div class="grid grid-cols-1 lg-grid-cols-12 gap-6">
+                <div class="lg-col-span-4 bg-white rounded-xl shadow-xs border border-slate-200 p-6">
+                  <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Tambah Testimoni Alumni</h3>
+                  <form onsubmit="AdminModule.saveTestimonial(event)" class="space-y-3-5">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Nama & Status Alumni</label>
+                      <input type="text" id="testiNama" required placeholder="Contoh: Rina Wijaya (Mahasiswi UI)" class="form-control">
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Rating (1 - 5)</label>
+                      <select id="testiRating" class="form-control">
+                        <option value="5">⭐⭐⭐⭐⭐ (5 - Sangat Puas)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 - Puas)</option>
+                        <option value="3">⭐⭐⭐ (3 - Cukup)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Ulasan / Pengalaman</label>
+                      <textarea id="testiUlasan" rows="3" required placeholder="Tuliskan pengalaman belajar siswa..." class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2-5 rounded-lg btn-navy text-xs font-bold cursor-pointer">Tambah Testimoni</button>
+                  </form>
+                </div>
+                <div class="lg-col-span-8 bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
+                  <div class="p-5 border-b border-slate-200"><h3 class="text-base font-bold text-navy-900">Daftar Testimoni Aktif</h3></div>
+                  <div id="adminTestimonialsList" class="divide-y"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg-grid-cols-12 gap-6">
+                <div class="lg-col-span-4 bg-white rounded-xl shadow-xs border border-slate-200 p-6">
+                  <h3 class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Tambah Tanya Jawab (FAQ)</h3>
+                  <form onsubmit="AdminModule.saveFaq(event)" class="space-y-3-5">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Pertanyaan</label>
+                      <input type="text" id="faqPertanyaan" required placeholder="Contoh: Apakah ada tes penempatan kelas?" class="form-control">
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Jawaban Lengkap</label>
+                      <textarea id="faqJawaban" rows="3" required placeholder="Tuliskan jawaban informatif..." class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2-5 rounded-lg btn-maroon text-xs font-bold cursor-pointer">Tambah FAQ</button>
+                  </form>
+                </div>
+                <div class="lg-col-span-8 bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
+                  <div class="p-5 border-b border-slate-200"><h3 class="text-base font-bold text-navy-900">Daftar FAQ Aktif</h3></div>
+                  <div id="adminFaqList" class="divide-y"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 4: SETTINGS -->
+            <section id="adminSection-settings" class="admin-section hidden">
+              <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-6" style="max-width:48rem;">
+                <div class="pb-4 mb-6 border-b border-slate-200">
+                  <h2 class="text-lg font-bold text-navy-900">Pengaturan Identitas Lembaga & Logo</h2>
+                  <p class="text-xs text-slate-500 mt-1">Logo otomatis dikompresi ke format WebP sebelum disimpan ke Google Drive.</p>
+                </div>
+                <form onsubmit="AdminModule.saveSettings(event)" class="space-y-5">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm-flex-row items-center gap-5">
+                    <img id="settingsLogoPreview" src="https://placehold.co/120x120/0f172a/ffffff.webp?text=MB" referrerpolicy="no-referrer" style="width:5rem;height:5rem;object-fit:cover;" class="rounded-xl border border-slate-300 bg-white shrink-0">
+                    <div class="flex-1 w-full space-y-2">
+                      <label class="block text-xs font-bold uppercase text-slate-700">Upload Logo Baru (Otomatis WebP ke Google Drive)</label>
+                      <input type="file" id="logoFileInput" accept="image/*" onchange="AdminModule.uploadLogo(event)" class="file-input">
+                      <div>
+                        <label class="block text-11 font-semibold text-slate-500 mt-2 mb-1">URL Google Drive Logo:</label>
+                        <input type="text" id="setLogoUrl" oninput="document.getElementById('settingsLogoPreview').src = normalizeDriveUrl(this.value)" class="form-control text-xs font-mono">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm-grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nama Lembaga</label>
+                      <input type="text" id="setNamaLembaga" required class="form-control">
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nomor WhatsApp Admin (628...)</label>
+                      <input type="text" id="setWaAdmin" required placeholder="6281234567890" class="form-control">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Teks Sambutan WhatsApp Default</label>
+                    <input type="text" id="setTeksSambutanWa" required class="form-control">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Alamat Lengkap Sekretariat</label>
+                    <textarea id="setAlamat" rows="2" required class="form-control"></textarea>
+                  </div>
+                  <div class="pt-2">
+                    <button type="submit" class="px-6 py-3 rounded-lg btn-maroon font-bold text-sm shadow-sm cursor-pointer">
+                      <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Simpan Perubahan ke Google Sheets
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </main>
         `;
-      }).join('');
-    }
+      },
 
-    function renderAdminTestimonials() {
-      const listEl = document.getElementById('adminTestimonialsList');
-      if (!listEl) return;
-      const items = appState.testimonials || [];
+      logout() {
+        isAdminLoggedIn = false;
+        document.getElementById('adminViewRoot').classList.add('hidden');
+        document.getElementById('publicView').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderAllPublicUI();
+        showToast('Anda telah keluar dari Panel Admin.', 'info');
+      },
 
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada testimoni.</div>`;
-        return;
-      }
+      switchTab(tabName) {
+        document.querySelectorAll('.admin-section').forEach(sec => sec.classList.add('hidden'));
+        const activeSec = document.getElementById('adminSection-' + tabName);
+        if (activeSec) activeSec.classList.remove('hidden');
 
-      listEl.innerHTML = items.map(t => `
-        <div class="p-4 flex items-start justify-between gap-4 hover:bg-slate-50">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-sm text-navy-900">${escapeHtml(t.nama)}</span>
-              <span class="text-xs text-amber-500 font-bold">★ ${escapeHtml(t.rating || 5)}</span>
-            </div>
-            <p class="text-xs text-slate-600 mt-1 italic">"${escapeHtml(t.ulasan)}"</p>
-          </div>
-          <button onclick="deleteTestimonial('${escapeHtml(t.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold shrink-0 cursor-pointer">
-            <i class="fa-solid fa-trash"></i>
-          </button>
-        </div>
-      `).join('');
-    }
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--slate-300)';
+        });
+        const activeBtn = document.getElementById('adminTabBtn-' + tabName);
+        if (activeBtn) {
+          activeBtn.style.backgroundColor = 'var(--maroon-800)';
+          activeBtn.style.color = '#FFFFFF';
+        }
+      },
 
-    function renderAdminFaq() {
-      const listEl = document.getElementById('adminFaqList');
-      if (!listEl) return;
-      const items = appState.faq || [];
-
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada data FAQ.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map(f => `
-        <div class="p-4 flex items-start justify-between gap-4 hover:bg-slate-50">
-          <div>
-            <h4 class="font-bold text-sm text-navy-900">${escapeHtml(f.pertanyaan)}</h4>
-            <p class="text-xs text-slate-600 mt-1">${escapeHtml(f.jawaban)}</p>
-          </div>
-          <button onclick="deleteFaq('${escapeHtml(f.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold shrink-0 cursor-pointer">
-            <i class="fa-solid fa-trash"></i>
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function populateAdminSettingsForm() {
-      const s = appState.settings || {};
-      const logoSrc = normalizeDriveUrl(s.logoUrl) || 'https://placehold.co/120x120/0f172a/ffffff?text=MB';
-      document.getElementById('setNamaLembaga').value = s.namaLembaga || '';
-      document.getElementById('setWaAdmin').value = String(s.waAdmin || '');
-      document.getElementById('setTeksSambutanWa').value = s.teksSambutanWa || '';
-      document.getElementById('setAlamat').value = s.alamat || '';
-      document.getElementById('setLogoUrl').value = s.logoUrl || '';
-      document.getElementById('settingsLogoPreview').src = logoSrc;
-    }
-
-    // --- CRUD PROGRAMS (OPTIMISTIC UI + BACKGROUND SYNC) ---
-    function editProgram(id) {
-      const prog = appState.programs.find(p => String(p.id) === String(id));
-      if (!prog) return;
-      document.getElementById('programFormTitle').textContent = 'Edit Paket Kursus';
-      document.getElementById('progId').value = prog.id;
-      document.getElementById('progKategori').value = prog.kategori || 'Offline';
-      document.getElementById('progNama').value = prog.nama || '';
-      document.getElementById('progDurasi').value = prog.durasi || '';
-      document.getElementById('progHarga').value = prog.harga || '';
-      document.getElementById('progFasilitas').value = prog.fasilitas || '';
-      document.getElementById('progGambar').value = prog.gambar || '';
-      document.getElementById('progGambarPreview').src = normalizeDriveUrl(prog.gambar) || 'https://placehold.co/120x80/1e293b/ffffff?text=Foto';
-      document.getElementById('adminProgramForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function resetProgramForm() {
-      document.getElementById('programFormTitle').textContent = 'Tambah Paket Kursus Baru';
-      document.getElementById('adminProgramForm').reset();
-      document.getElementById('progId').value = '';
-      document.getElementById('progGambarPreview').src = 'https://placehold.co/120x80/1e293b/ffffff?text=Foto';
-    }
-
-    function handleProgramFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      compressImageToBase64(file, 800, 0.8, (base64Data) => {
-        document.getElementById('progGambar').value = base64Data;
-        document.getElementById('progGambarPreview').src = base64Data;
-        showToast('Foto siap diunggah ke Google Drive saat Anda klik Simpan Paket.', 'info');
-      });
-    }
-
-    function handleSaveProgram(e) {
-      e.preventDefault();
-      const id = document.getElementById('progId').value.trim();
-      const progData = {
-        id: id || ('PRG-' + Date.now()),
-        kategori: document.getElementById('progKategori').value,
-        nama: document.getElementById('progNama').value.trim(),
-        durasi: document.getElementById('progDurasi').value.trim(),
-        harga: document.getElementById('progHarga').value.trim(),
-        fasilitas: document.getElementById('progFasilitas').value.trim(),
-        gambar: document.getElementById('progGambar').value.trim() || 'https://placehold.co/800x500/0f172a/ffffff?text=Mr+Bean+Course'
-      };
-
-      // 1. Optimistic UI: Langsung perbarui state & tampilan
-      const existingIndex = appState.programs.findIndex(p => String(p.id) === String(progData.id));
-      if (existingIndex >= 0) {
-        appState.programs[existingIndex] = progData;
-      } else {
-        appState.programs.push(progData);
-      }
-      saveToCache();
-      renderAllAdminUI();
-      renderAllPublicUI();
-      resetProgramForm();
-      showToast('Paket kursus diperbarui! Menyimpan ke Google Drive & Sheets...', 'success');
-
-      // 2. Sinkronisasi latar belakang
-      postToSheetsBackground({ action: 'saveProgram', data: progData }, (res) => {
-        if (res.data) {
-          const idx = appState.programs.findIndex(p => String(p.id) === String(progData.id) || String(p.id) === String(res.data.id));
-          if (idx >= 0) {
-            appState.programs[idx] = res.data;
-            saveToCache();
-            renderAllAdminUI();
-            renderAllPublicUI();
+      async testConnection() {
+        if (!SCRIPT_URL || SCRIPT_URL.trim() === "") {
+          showToast('SCRIPT_URL masih kosong!', 'error');
+          return;
+        }
+        showToast('Menguji koneksi ke server...', 'info');
+        try {
+          const res = await fetch(SCRIPT_URL + '?action=ping&t=' + Date.now(), { method: 'GET', redirect: 'follow', cache: 'no-store' });
+          const json = JSON.parse(await res.text());
+          if (json.status === 'success') {
+            showToast('BERHASIL! Terhubung ke server database.', 'success');
+          } else {
+            showToast('Server error: ' + json.message, 'error');
           }
+        } catch (err) {
+          showToast('Gagal terhubung: ' + err.message, 'error');
         }
-      });
-    }
+      },
 
-    function deleteProgram(id) {
-      appState.programs = appState.programs.filter(p => String(p.id) !== String(id));
-      saveToCache();
-      renderAllAdminUI();
-      renderAllPublicUI();
-      showToast('Paket kursus dihapus.', 'info');
+      renderAll() {
+        this.renderPendaftar();
+        this.renderPrograms();
+        this.renderTestimonials();
+        this.renderFaq();
+        this.populateSettings();
+      },
 
-      postToSheetsBackground({ action: 'deleteProgram', id });
-    }
+      renderPendaftar() {
+        const tbody = document.getElementById('adminPendaftarTableBody');
+        const countEl = document.getElementById('countPendaftar');
+        const list = appState.pendaftar || [];
+        if (countEl) countEl.textContent = list.length;
+        if (!tbody) return;
 
-    // --- CRUD TESTIMONIALS & FAQ ---
-    function handleSaveTestimonial(e) {
-      e.preventDefault();
-      const newTesti = {
-        id: 'TST-' + Date.now(),
-        nama: document.getElementById('testiNama').value.trim(),
-        rating: parseInt(document.getElementById('testiRating').value) || 5,
-        ulasan: document.getElementById('testiUlasan').value.trim()
-      };
-
-      appState.testimonials.push(newTesti);
-      saveToCache();
-      renderAllAdminUI();
-      renderAllPublicUI();
-      e.target.reset();
-      showToast('Testimoni ditambahkan!', 'success');
-
-      postToSheetsBackground({ action: 'saveTestimonial', data: newTesti });
-    }
-
-    function deleteTestimonial(id) {
-      appState.testimonials = appState.testimonials.filter(t => String(t.id) !== String(id));
-      saveToCache();
-      renderAllAdminUI();
-      renderAllPublicUI();
-      showToast('Testimoni dihapus.', 'info');
-
-      postToSheetsBackground({ action: 'deleteTestimonial', id });
-    }
-
-    function handleSaveFaq(e) {
-      e.preventDefault();
-      const newFaq = {
-        id: 'FAQ-' + Date.now(),
-        pertanyaan: document.getElementById('faqPertanyaan').value.trim(),
-        jawaban: document.getElementById('faqJawaban').value.trim()
-      };
-
-      appState.faq.push(newFaq);
-      saveToCache();
-      renderAllAdminUI();
-      renderAllPublicUI();
-      e.target.reset();
-      showToast('FAQ berhasil ditambahkan!', 'success');
-
-      postToSheetsBackground({ action: 'saveFaq', data: newFaq });
-    }
-
-    function deleteFaq(id) {
-      appState.faq = appState.faq.filter(f => String(f.id) !== String(id));
-      saveToCache();
-      renderAllAdminUI();
-      renderAllPublicUI();
-      showToast('FAQ dihapus.', 'info');
-
-      postToSheetsBackground({ action: 'deleteFaq', id });
-    }
-
-    // --- PENGATURAN WEB & UPLOAD LOGO ---
-    function handleLogoFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      compressImageToBase64(file, 400, 0.85, (base64Data) => {
-        document.getElementById('setLogoUrl').value = base64Data;
-        document.getElementById('settingsLogoPreview').src = base64Data;
-        showToast('Logo siap diunggah ke Google Drive saat Anda klik Simpan Perubahan.', 'info');
-      });
-    }
-
-    function handleSaveSettings(e) {
-      e.preventDefault();
-      const updatedSettings = {
-        namaLembaga: document.getElementById('setNamaLembaga').value.trim(),
-        waAdmin: document.getElementById('setWaAdmin').value.trim(),
-        teksSambutanWa: document.getElementById('setTeksSambutanWa').value.trim(),
-        alamat: document.getElementById('setAlamat').value.trim(),
-        logoUrl: document.getElementById('setLogoUrl').value.trim()
-      };
-
-      // 1. Optimistic UI: Langsung perbarui state & tampilan
-      appState.settings = { ...appState.settings, ...updatedSettings };
-      saveToCache();
-      renderAllPublicUI();
-      renderAllAdminUI();
-      showToast('Pengaturan diperbarui! Menyimpan ke Google Drive & Sheets...', 'success');
-
-      // 2. Sinkronisasi ke Google Drive & Sheets di latar belakang
-      postToSheetsBackground({ action: 'updateSettings', data: updatedSettings }, (res) => {
-        if (res.data) {
-          appState.settings = { ...appState.settings, ...res.data };
-          saveToCache();
-          renderAllPublicUI();
-          renderAllAdminUI();
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500 text-sm">Belum ada data calon siswa yang mendaftar.</td></tr>`;
+          return;
         }
-      });
-    }
+
+        tbody.innerHTML = list.map(item => {
+          const cleanPhone = String(item.noHp || '').replace(/^'/, '').replace(/\D/g, '');
+          const waPhone = cleanPhone.startsWith('0') ? '62' + cleanPhone.slice(1) : cleanPhone;
+          const waLink = `https://wa.me/${waPhone}?text=${encodeURIComponent('Halo ' + (item.nama || '') + ', kami dari Admin Mr Bean English Course menindaklanjuti pendaftaran Anda untuk paket ' + (item.paket || '') + '.')}`;
+          return `
+            <tr>
+              <td class="text-xs text-slate-500 whitespace-nowrap">${escapeHtml(item.tanggalDaftar || '-')}</td>
+              <td class="font-bold text-navy-900">${escapeHtml(item.nama || '-')}</td>
+              <td class="text-slate-700">${escapeHtml(item.asalKota || '-')}</td>
+              <td class="text-xs font-semibold text-maroon-800">${escapeHtml(item.paket || '-')}</td>
+              <td class="text-xs text-slate-600">${escapeHtml(item.periode || '-')}</td>
+              <td class="text-xs font-mono text-slate-700">${escapeHtml(String(item.noHp || '-').replace(/^'/, ''))}</td>
+              <td class="text-right whitespace-nowrap">
+                <a href="${waLink}" target="_blank" class="inline-flex items-center px-3 py-1-5 rounded-lg btn-emerald text-xs font-bold transition">
+                  <i class="fa-brands fa-whatsapp mr-1-5"></i> Hubungi
+                </a>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      },
+
+      renderPrograms() {
+        const listEl = document.getElementById('adminProgramsList');
+        if (!listEl) return;
+        const programs = appState.programs || [];
+        if (programs.length === 0) {
+          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada paket kursus.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = programs.map(p => {
+          const imgSrc = normalizeDriveUrl(p.gambar) || 'https://placehold.co/120x80/0f172a/ffffff.webp?text=Foto';
+          return `
+            <div class="p-4 flex flex-col sm-flex-row sm-items-center justify-between gap-4">
+              <div class="flex items-start space-x-3-5">
+                <img src="${escapeHtml(imgSrc)}" referrerpolicy="no-referrer" loading="lazy" style="width:4rem;height:3rem;object-fit:cover;" class="rounded-lg border border-slate-200 shrink-0 bg-slate-100">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0-5 rounded text-10 font-bold uppercase ${p.kategori === 'Online' ? 'bg-sky-100 text-navy-900' : 'bg-rose-100 text-maroon-800'}">
+                      ${escapeHtml(p.kategori)}
+                    </span>
+                    <span class="text-xs text-slate-500">${escapeHtml(p.durasi)}</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-navy-900 mt-0-5">${escapeHtml(p.nama)}</h4>
+                  <p class="text-xs font-extrabold text-maroon-800">${escapeHtml(p.harga)}</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2 shrink-0">
+                <button onclick="AdminModule.editProgram('${escapeHtml(p.id)}')" class="px-3 py-1-5 rounded-lg bg-slate-100 text-navy-900 text-xs font-bold cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
+                </button>
+                <button onclick="AdminModule.deleteProgram('${escapeHtml(p.id)}')" class="px-3 py-1-5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-trash mr-1"></i> Hapus
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      renderTestimonials() {
+        const listEl = document.getElementById('adminTestimonialsList');
+        if (!listEl) return;
+        const items = appState.testimonials || [];
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada testimoni.</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(t => `
+          <div class="p-4 flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-navy-900">${escapeHtml(t.nama)}</span>
+                <span class="text-xs text-amber-500 font-bold">★ ${escapeHtml(t.rating || 5)}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1 italic">"${escapeHtml(t.ulasan)}"</p>
+            </div>
+            <button onclick="AdminModule.deleteTestimonial('${escapeHtml(t.id)}')" class="px-2-5 py-1-5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold shrink-0 cursor-pointer" style="border:none;">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      },
+
+      renderFaq() {
+        const listEl = document.getElementById('adminFaqList');
+        if (!listEl) return;
+        const items = appState.faq || [];
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada data FAQ.</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(f => `
+          <div class="p-4 flex items-start justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-sm text-navy-900">${escapeHtml(f.pertanyaan)}</h4>
+              <p class="text-xs text-slate-600 mt-1">${escapeHtml(f.jawaban)}</p>
+            </div>
+            <button onclick="AdminModule.deleteFaq('${escapeHtml(f.id)}')" class="px-2-5 py-1-5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold shrink-0 cursor-pointer" style="border:none;">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      },
+
+      populateSettings() {
+        const s = appState.settings || {};
+        const logoSrc = normalizeDriveUrl(s.logoUrl) || 'https://placehold.co/120x120/0f172a/ffffff.webp?text=MB';
+        document.getElementById('setNamaLembaga').value = s.namaLembaga || '';
+        document.getElementById('setWaAdmin').value = String(s.waAdmin || '');
+        document.getElementById('setTeksSambutanWa').value = s.teksSambutanWa || '';
+        document.getElementById('setAlamat').value = s.alamat || '';
+        document.getElementById('setLogoUrl').value = s.logoUrl || '';
+        document.getElementById('settingsLogoPreview').src = logoSrc;
+      },
+
+      editProgram(id) {
+        const prog = appState.programs.find(p => String(p.id) === String(id));
+        if (!prog) return;
+        document.getElementById('programFormTitle').textContent = 'Edit Paket Kursus';
+        document.getElementById('progId').value = prog.id;
+        document.getElementById('progKategori').value = prog.kategori || 'Offline';
+        document.getElementById('progNama').value = prog.nama || '';
+        document.getElementById('progDurasi').value = prog.durasi || '';
+        document.getElementById('progHarga').value = prog.harga || '';
+        document.getElementById('progFasilitas').value = prog.fasilitas || '';
+        document.getElementById('progGambar').value = prog.gambar || '';
+        document.getElementById('progGambarPreview').src = normalizeDriveUrl(prog.gambar) || 'https://placehold.co/120x80/1e293b/ffffff.webp?text=WebP';
+      },
+
+      resetProgramForm() {
+        document.getElementById('programFormTitle').textContent = 'Tambah Paket Kursus Baru';
+        document.getElementById('adminProgramForm').reset();
+        document.getElementById('progId').value = '';
+        document.getElementById('progGambarPreview').src = 'https://placehold.co/120x80/1e293b/ffffff.webp?text=WebP';
+      },
+
+      uploadProgramPhoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        compressImageToWebP(file, 800, 0.82, (webpBase64) => {
+          document.getElementById('progGambar').value = webpBase64;
+          document.getElementById('progGambarPreview').src = webpBase64;
+          showToast('Foto dikonversi ke WebP & siap diunggah ke Google Drive.', 'info');
+        });
+      },
+
+      saveProgram(e) {
+        e.preventDefault();
+        const id = document.getElementById('progId').value.trim();
+        const progData = {
+          id: id || ('PRG-' + Date.now()),
+          kategori: document.getElementById('progKategori').value,
+          nama: document.getElementById('progNama').value.trim(),
+          durasi: document.getElementById('progDurasi').value.trim(),
+          harga: document.getElementById('progHarga').value.trim(),
+          fasilitas: document.getElementById('progFasilitas').value.trim(),
+          gambar: document.getElementById('progGambar').value.trim() || 'https://placehold.co/800x500/0f172a/ffffff.webp?text=Mr+Bean+Course'
+        };
+
+        const existingIndex = appState.programs.findIndex(p => String(p.id) === String(progData.id));
+        if (existingIndex >= 0) appState.programs[existingIndex] = progData;
+        else appState.programs.push(progData);
+
+        saveToCache();
+        this.renderAll();
+        renderAllPublicUI();
+        this.resetProgramForm();
+        showToast('Paket diperbarui! Menyimpan WebP ke Google Drive...', 'success');
+
+        postToSheetsBackground({ action: 'saveProgram', data: progData }, (res) => {
+          if (res.data) {
+            const idx = appState.programs.findIndex(p => String(p.id) === String(progData.id) || String(p.id) === String(res.data.id));
+            if (idx >= 0) {
+              appState.programs[idx] = res.data;
+              saveToCache();
+              this.renderAll();
+              renderAllPublicUI();
+            }
+          }
+        });
+      },
+
+      deleteProgram(id) {
+        appState.programs = appState.programs.filter(p => String(p.id) !== String(id));
+        saveToCache();
+        this.renderAll();
+        renderAllPublicUI();
+        showToast('Paket kursus dihapus.', 'info');
+        postToSheetsBackground({ action: 'deleteProgram', id });
+      },
+
+      saveTestimonial(e) {
+        e.preventDefault();
+        const newTesti = {
+          id: 'TST-' + Date.now(),
+          nama: document.getElementById('testiNama').value.trim(),
+          rating: parseInt(document.getElementById('testiRating').value) || 5,
+          ulasan: document.getElementById('testiUlasan').value.trim()
+        };
+        appState.testimonials.push(newTesti);
+        saveToCache();
+        this.renderAll();
+        renderAllPublicUI();
+        e.target.reset();
+        showToast('Testimoni ditambahkan!', 'success');
+        postToSheetsBackground({ action: 'saveTestimonial', data: newTesti });
+      },
+
+      deleteTestimonial(id) {
+        appState.testimonials = appState.testimonials.filter(t => String(t.id) !== String(id));
+        saveToCache();
+        this.renderAll();
+        renderAllPublicUI();
+        showToast('Testimoni dihapus.', 'info');
+        postToSheetsBackground({ action: 'deleteTestimonial', id });
+      },
+
+      saveFaq(e) {
+        e.preventDefault();
+        const newFaq = {
+          id: 'FAQ-' + Date.now(),
+          pertanyaan: document.getElementById('faqPertanyaan').value.trim(),
+          jawaban: document.getElementById('faqJawaban').value.trim()
+        };
+        appState.faq.push(newFaq);
+        saveToCache();
+        this.renderAll();
+        renderAllPublicUI();
+        e.target.reset();
+        showToast('FAQ berhasil ditambahkan!', 'success');
+        postToSheetsBackground({ action: 'saveFaq', data: newFaq });
+      },
+
+      deleteFaq(id) {
+        appState.faq = appState.faq.filter(f => String(f.id) !== String(id));
+        saveToCache();
+        this.renderAll();
+        renderAllPublicUI();
+        showToast('FAQ dihapus.', 'info');
+        postToSheetsBackground({ action: 'deleteFaq', id });
+      },
+
+      uploadLogo(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        compressImageToWebP(file, 400, 0.85, (webpBase64) => {
+          document.getElementById('setLogoUrl').value = webpBase64;
+          document.getElementById('settingsLogoPreview').src = webpBase64;
+          showToast('Logo dikonversi ke WebP & siap disimpan ke Google Drive.', 'info');
+        });
+      },
+
+      saveSettings(e) {
+        e.preventDefault();
+        const updatedSettings = {
+          namaLembaga: document.getElementById('setNamaLembaga').value.trim(),
+          waAdmin: document.getElementById('setWaAdmin').value.trim(),
+          teksSambutanWa: document.getElementById('setTeksSambutanWa').value.trim(),
+          alamat: document.getElementById('setAlamat').value.trim(),
+          logoUrl: document.getElementById('setLogoUrl').value.trim()
+        };
+        appState.settings = { ...appState.settings, ...updatedSettings };
+        saveToCache();
+        renderAllPublicUI();
+        this.renderAll();
+        showToast('Pengaturan diperbarui! Menyimpan ke Google Drive...', 'success');
+
+        postToSheetsBackground({ action: 'updateSettings', data: updatedSettings }, (res) => {
+          if (res.data) {
+            appState.settings = { ...appState.settings, ...res.data };
+            saveToCache();
+            renderAllPublicUI();
+            this.renderAll();
+          }
+        });
+      }
+    };
 
     // =========================================================================
-    // HELPER UI (GOOGLE DRIVE URL NORMALIZER, KOMPRESI GAMBAR, LOADER, TOAST)
+    // 5. HELPER WEBP, GOOGLE DRIVE URL, & TOAST
     // =========================================================================
     function normalizeDriveUrl(url) {
       if (!url) return '';
       const str = String(url).trim();
       if (str.startsWith('data:image')) return str;
 
-      // Ekstrak File ID dari berbagai format tautan Google Drive
       let fileId = null;
       const matchFileD = str.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       const matchOpenId = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
 
-      if (matchFileD && matchFileD[1]) {
-        fileId = matchFileD[1];
-      } else if (matchOpenId && matchOpenId[1]) {
-        fileId = matchOpenId[1];
-      }
+      if (matchFileD && matchFileD[1]) fileId = matchFileD[1];
+      else if (matchOpenId && matchOpenId[1]) fileId = matchOpenId[1];
 
-      if (fileId) {
-        return `https://lh3.googleusercontent.com/d/${fileId}`;
-      }
+      if (fileId) return `https://lh3.googleusercontent.com/d/${fileId}`;
       return str;
     }
 
-    function compressImageToBase64(file, maxWidth, quality, callback) {
+    function optimizeWebpUrl(url) {
+      if (!url) return '';
+      if (url.includes('images.unsplash.com') && !url.includes('fm=webp')) {
+        return url + (url.includes('?') ? '&fm=webp' : '?fm=webp');
+      }
+      return url;
+    }
+
+    /**
+     * Kompresi & Konversi Otomatis ke Format WebP (Ukuran 60% lebih ringan)
+     */
+    function compressImageToWebP(file, maxWidth, quality, callback) {
       const reader = new FileReader();
       reader.onload = function(event) {
         const img = new Image();
@@ -1850,37 +2213,25 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
 
-          const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-          const compressedBase64 = canvas.toDataURL(outputType, quality);
-          callback(compressedBase64);
+          let compressedWebp = canvas.toDataURL('image/webp', quality);
+          if (!compressedWebp.startsWith('data:image/webp')) {
+            compressedWebp = canvas.toDataURL('image/jpeg', quality);
+          }
+          callback(compressedWebp);
         };
         img.src = event.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function setLoading(isLoading, text = 'Sedang mengambil data...') {
-      const loader = document.getElementById('globalLoader');
-      const loaderText = document.getElementById('loaderText');
-      if (!loader) return;
-      if (loaderText) loaderText.textContent = text;
-      if (isLoading) {
-        loader.classList.remove('hidden');
-        loader.classList.add('flex');
-      } else {
-        loader.classList.add('hidden');
-        loader.classList.remove('flex');
-      }
-    }
-
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       if (!container) return;
 
-      const colors = {
-        success: 'bg-emerald-700 text-white border-emerald-800',
-        error: 'bg-rose-700 text-white border-rose-800',
-        info: 'bg-navy-900 text-white border-slate-700'
+      const styles = {
+        success: 'background-color:var(--emerald-700);color:#fff;border-color:var(--emerald-800);',
+        error: 'background-color:var(--rose-700);color:#fff;border-color:var(--rose-800);',
+        info: 'background-color:var(--navy-900);color:#fff;border-color:var(--slate-700);'
       };
       const icons = {
         success: 'fa-circle-check',
@@ -1889,7 +2240,8 @@
       };
 
       const toast = document.createElement('div');
-      toast.className = `pointer-events-auto flex items-center space-x-3 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-0 opacity-100 ${colors[type] || colors.info}`;
+      toast.className = 'pointer-events-auto flex items-center space-x-3 px-4 py-3 rounded-xl shadow-lg border text-xs sm-text-sm font-semibold transition';
+      toast.style.cssText = styles[type] || styles.info;
       toast.innerHTML = `
         <i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i>
         <span class="flex-1">${escapeHtml(message)}</span>
@@ -1897,7 +2249,8 @@
 
       container.appendChild(toast);
       setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
         setTimeout(() => toast.remove(), 300);
       }, 3500);
     }
