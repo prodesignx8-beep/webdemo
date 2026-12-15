@@ -84,7 +84,7 @@
   <!-- GLOBAL LOADING INDICATOR -->
   <div id="globalLoader" class="fixed inset-0 z-50 bg-white/85 backdrop-blur-sm hidden flex-col items-center justify-center">
     <div class="loader-spinner mb-3"></div>
-    <p id="loaderText" class="text-sm font-semibold text-navy-900 tracking-wide">Menyinkronkan data dengan Google Sheets...</p>
+    <p id="loaderText" class="text-sm font-semibold text-navy-900 tracking-wide">Sedang mengambil data...</p>
   </div>
 
   <!-- TOAST NOTIFICATION (Pengganti alert()) -->
@@ -584,6 +584,9 @@
           <h1 class="font-bold text-base sm:text-lg">Dashboard Pengelola — Mr Bean English Course</h1>
         </div>
         <div class="flex items-center space-x-3">
+          <button onclick="testSheetsConnection()" class="px-3 py-1.5 rounded bg-navy-800 hover:bg-navy-700 border border-slate-600 text-xs font-semibold flex items-center cursor-pointer">
+            <i class="fa-solid fa-plug-circle-check mr-1.5 text-sky-400"></i> Tes Koneksi
+          </button>
           <button onclick="fetchDataFromSheets(true)" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-semibold flex items-center cursor-pointer">
             <i class="fa-solid fa-rotate mr-1.5 text-emerald-400"></i> Refresh Data
           </button>
@@ -974,16 +977,57 @@
     // =========================================================================
     // KOMUNIKASI API GOOGLE APPS SCRIPT
     // =========================================================================
+    async function testSheetsConnection() {
+      if (!SCRIPT_URL || SCRIPT_URL.trim() === "") {
+        showToast('SCRIPT_URL masih kosong!', 'error');
+        return;
+      }
+      setLoading(true, 'Menguji koneksi ke Google Apps Script...');
+      try {
+        const res = await fetch(SCRIPT_URL + '?action=ping&t=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        const text = await res.text();
+        try {
+          const json = JSON.parse(text);
+          if (json.status === 'success') {
+            showToast('BERHASIL! Terhubung ke Google Sheets.', 'success');
+          } else {
+            showToast('Apps Script merespons error: ' + json.message, 'error');
+          }
+        } catch (parseErr) {
+          showToast('Gagal: Google mengembalikan halaman HTML (Pastikan Deploy -> Who has access = Anyone).', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke server Google: ' + err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
     async function fetchDataFromSheets(showToastAfter = false) {
       if (!SCRIPT_URL || SCRIPT_URL.trim() === "") {
         showToast('SCRIPT_URL belum diatur. Menggunakan data bawaan.', 'info');
         return;
       }
 
-      setLoading(true, 'Mengambil data terbaru dari Google Sheets...');
+      setLoading(true, 'Sedang mengambil data...');
       try {
-        const response = await fetch(SCRIPT_URL);
-        const result = await response.json();
+        const separator = SCRIPT_URL.includes('?') ? '&' : '?';
+        const response = await fetch(SCRIPT_URL + separator + 't=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        const rawText = await response.text();
+        let result;
+        try {
+          result = JSON.parse(rawText);
+        } catch (e) {
+          throw new Error('Respons bukan JSON. Pastikan akses Web App diatur ke "Siapa saja (Anyone)".');
+        }
         
         if (result.status === 'success') {
           if (result.settings && Object.keys(result.settings).length > 0) {
@@ -1009,8 +1053,8 @@
           showToast('Gagal memuat data: ' + result.message, 'error');
         }
       } catch (err) {
-        console.error(err);
-        showToast('Koneksi ke Google Sheets gagal. Pastikan deployment Apps Script berakses "Anyone".', 'error');
+        console.error('Fetch Error:', err);
+        showToast('Koneksi Sheets Error: ' + err.message, 'error');
       } finally {
         setLoading(false);
       }
@@ -1025,14 +1069,24 @@
       try {
         const response = await fetch(SCRIPT_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Menghindari preflight CORS OPTIONS
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const result = await response.json();
+        const rawText = await response.text();
+        let result;
+        try {
+          result = JSON.parse(rawText);
+        } catch (e) {
+          throw new Error('Server mengembalikan HTML, bukan JSON. Deploy ulang versi baru dengan akses "Anyone".');
+        }
+        if (result.status === 'error') {
+          showToast('Error Google Sheets: ' + result.message, 'error');
+        }
         return result;
       } catch (err) {
-        console.error(err);
-        showToast('Terjadi kesalahan jaringan saat menyimpan ke Google Sheets.', 'error');
+        console.error('Post Error:', err);
+        showToast('Gagal menyimpan ke Google Sheets: ' + err.message, 'error');
         return { status: 'error', message: err.toString() };
       } finally {
         setLoading(false);
@@ -1058,7 +1112,7 @@
         document.getElementById('footerAddress').innerHTML = `<i class="fa-solid fa-location-dot text-rose-400 mr-2"></i>${escapeHtml(s.alamat)}`;
       }
       if (s.waAdmin) {
-        document.getElementById('footerWaNumber').textContent = '+' + s.waAdmin.replace(/\D/g, '');
+        document.getElementById('footerWaNumber').textContent = '+' + String(s.waAdmin).replace(/\D/g, '');
       }
 
       // 2. Programs
@@ -1297,7 +1351,7 @@
       await postToSheets(payload, 'Mencatat pendaftaran Anda ke database...');
 
       // Siapkan pesan WhatsApp terformat
-      const waAdmin = (appState.settings.waAdmin || '6281234567890').replace(/\D/g, '');
+      const waAdmin = String(appState.settings.waAdmin || '6281234567890').replace(/\D/g, '');
       const greeting = appState.settings.teksSambutanWa || 'Halo Admin Mr Bean English Course, saya ingin mendaftar kursus.';
       
       const waMessage = `${greeting}\n\n` +
@@ -1319,7 +1373,7 @@
     }
 
     function openDirectWhatsApp() {
-      const waAdmin = (appState.settings.waAdmin || '6281234567890').replace(/\D/g, '');
+      const waAdmin = String(appState.settings.waAdmin || '6281234567890').replace(/\D/g, '');
       const greeting = appState.settings.teksSambutanWa || 'Halo Admin Mr Bean English Course, saya ingin bertanya tentang program kursus.';
       window.open(`https://wa.me/${waAdmin}?text=${encodeURIComponent(greeting)}`, '_blank');
     }
