@@ -531,7 +531,7 @@
   <!-- KONFIGURASI GOOGLE APPS SCRIPT WEB APP API                             -->
   <!-- ===================================================================== -->
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbN6M15eZpl6xvtdFub0RY7mUnKgYkFViVV2XpMxzOktj-RYixo0KgikxzslPfEFWPtA/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtDqv9p9I4tXH11JbgUilN31ko3gVb8wxcwFKj5W3BQI7oOTom521aCWJAWCR9X4u2FQ/exec";
   </script>
 
   <!-- TOAST NOTIFICATION (Non-blocking feedback) -->
@@ -605,36 +605,33 @@
         <nav class="lg-flex items-center justify-between py-2-5 text-sm font-semibold text-slate-700">
           <div class="flex items-center space-x-8">
             <a href="#beranda" class="nav-link">Beranda</a>
-            <a href="#program" onclick="switchProgramTab('Offline')" class="nav-link">Program Offline</a>
-            <a href="#program" onclick="switchProgramTab('Online')" class="nav-link">Program Online</a>
-            <a href="#fasilitas" class="nav-link">Fasilitas & Keunggulan</a>
+            <a href="#program" onclick="switchProgramTab('Offline')" id="navLabelOffline" class="nav-link">Program Offline</a>
+            <a href="#program" onclick="switchProgramTab('Online')" id="navLabelOnline" class="nav-link">Program Online</a>
+            <a href="#fasilitas" class="nav-link">Standar Kualitas</a>
+            <a href="#kegiatan" class="nav-link">Kegiatan & Media</a>
             <a href="#testimoni" class="nav-link">Testimoni Alumni</a>
             <a href="#faq" class="nav-link">FAQ</a>
           </div>
           <div class="text-xs font-medium text-maroon-800 flex items-center">
             <span class="pulse-dot mr-2"></span>
-            Periode Masuk: Tanggal 10 & 25 Setiap Bulan
+            <span id="headerPeriodeText">Periode Masuk: Tanggal 10 & 25 Setiap Bulan</span>
           </div>
         </nav>
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobileMenu" class="hidden lg-hidden py-3 border-t border-slate-100 space-y-2 text-sm font-semibold">
           <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Beranda</a>
-          <a href="#program" onclick="switchProgramTab('Offline'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Program Offline</a>
-          <a href="#program" onclick="switchProgramTab('Online'); toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Program Online</a>
-          <a href="#fasilitas" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Fasilitas & Keunggulan</a>
+          <a href="#program" onclick="switchProgramTab('Offline'); toggleMobileMenu()" id="mobileNavLabelOffline" class="block px-3 py-2 rounded-lg text-slate-800">Program Offline</a>
+          <a href="#program" onclick="switchProgramTab('Online'); toggleMobileMenu()" id="mobileNavLabelOnline" class="block px-3 py-2 rounded-lg text-slate-800">Program Online</a>
+          <a href="#fasilitas" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Standar Kualitas</a>
+          <a href="#kegiatan" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Kegiatan & Media</a>
           <a href="#testimoni" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">Testimoni Alumni</a>
           <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-800">FAQ</a>
-          <div class="pt-2">
-            <button onclick="openRegisterModal(); toggleMobileMenu()" class="w-full py-2-5 rounded-lg btn-maroon font-semibold text-center cursor-pointer">
-              Daftar Sekarang via WhatsApp
-            </button>
-          </div>
         </div>
       </div>
     </header>
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION & COMPANY PROFILE -->
     <section id="beranda" class="bg-white pt-8 pb-12 md-pt-12 md-pb-16 border-b border-slate-200">
       <div class="container-main">
         <div class="grid grid-cols-1 lg-grid-cols-12 gap-8 lg-gap-12 items-center">
@@ -681,34 +678,35 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan: Sorotan Akademik -->
+          <!-- Kolom Kanan: Company Profile -->
           <div class="lg-col-span-5">
             <div class="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-sm">
               <div class="relative">
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?fm=webp&auto=format&fit=crop&w=800&q=80" 
+                <img id="companyProfileImg" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?fm=webp&auto=format&fit=crop&w=800&q=80" 
+                     referrerpolicy="no-referrer"
                      fetchpriority="high"
                      decoding="async"
-                     onerror="this.src='https://placehold.co/800x500/0f172a/ffffff.webp?text=Mr+Bean+English+Course'"
-                     alt="Suasana Belajar di Mr Bean English Course" 
+                     onerror="this.src='https://placehold.co/800x500/0f172a/ffffff.webp?text=Company+Profile+Mr+Bean'"
+                     alt="Company Profile Mr Bean English Course" 
                      class="hero-img">
-                <div class="absolute top-3 left-3 bg-navy-900 text-white text-11 font-bold uppercase tracking-wider px-3 py-1 rounded">
-                  Sorotan Akademik
+                <div id="companyProfileBadge" class="absolute top-3 left-3 bg-navy-900 text-white text-11 font-bold uppercase tracking-wider px-3 py-1 rounded">
+                  COMPANY PROFILE
                 </div>
               </div>
               <div class="p-6">
                 <div class="flex items-center text-xs text-slate-500 mb-2 space-x-2">
-                  <span class="font-bold text-maroon-800">KURIKULUM TERPADU</span>
+                  <span id="companyProfileSub" class="font-bold text-maroon-800">PROFIL LEMBAGA RESMI</span>
                   <span>•</span>
                   <span>Kampung Inggris Pare</span>
                 </div>
-                <h3 class="text-lg font-bold text-navy-900 leading-snug mb-2">
-                  Mengapa Sistem Small Class & Asrama Wajib Inggris Lebih Efektif 3x Lipat?
+                <h3 id="companyProfileTitle" class="text-lg font-bold text-navy-900 leading-snug mb-2">
+                  Tentang Mr Bean English Course Kampung Inggris Pare
                 </h3>
-                <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                  Kombinasi 4 sesi kelas tatap muka dan 2 sesi program asrama setiap hari memastikan siswa terbiasa berpikir dan berbicara dalam bahasa Inggris tanpa rasa takut salah.
+                <p id="companyProfileDesc" class="text-sm text-slate-600 leading-relaxed mb-4">
+                  Berdiri sejak 2014 di jantung Kampung Inggris Pare, Mr Bean English Course berkomitmen mencetak lulusan yang percaya diri berkomunikasi aktif dalam bahasa Inggris melalui kurikulum terpadu, tutor berpengalaman, dan lingkungan asrama English Area 24/7.
                 </p>
                 <div class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs font-semibold text-navy-800">
-                  <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Gratis Penjemputan Stasiun Kediri</span>
+                  <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Berizin Resmi Diknas & Terakreditasi</span>
                   <a href="#fasilitas" class="text-maroon-800">Selengkapnya →</a>
                 </div>
               </div>
@@ -733,11 +731,11 @@
           <div class="inline-flex p-1 bg-slate-200 rounded-lg border border-slate-300" style="align-self: flex-start;">
             <button id="tabOfflineBtn" onclick="switchProgramTab('Offline')" 
                     class="px-5 py-2-5 rounded-md text-sm font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer" style="border:none;">
-              <i class="fa-solid fa-building-columns mr-1-5"></i> Program Offline (Pare)
+              <i class="fa-solid fa-building-columns mr-1-5"></i> <span id="tabOfflineLabelText">Program Offline (Pare)</span>
             </button>
             <button id="tabOnlineBtn" onclick="switchProgramTab('Online')" 
                     class="px-5 py-2-5 rounded-md text-sm font-bold transition text-slate-700 cursor-pointer" style="border:none;background:transparent;">
-              <i class="fa-solid fa-laptop-house mr-1-5"></i> Program Online (Zoom)
+              <i class="fa-solid fa-laptop-house mr-1-5"></i> <span id="tabOnlineLabelText">Program Online (Zoom)</span>
             </button>
           </div>
         </div>
@@ -758,57 +756,36 @@
       </div>
     </section>
 
-    <!-- KEUNGGULAN UTAMA & FASILITAS -->
+    <!-- KEUNGGULAN UTAMA & STANDAR KUALITAS -->
     <section id="fasilitas" class="py-14 md-py-20 bg-white border-b border-slate-200">
       <div class="container-main">
         <div style="max-width: 48rem;" class="mb-12">
           <span class="text-xs font-bold uppercase tracking-widest text-maroon-800">Standar Kualitas</span>
-          <h2 class="text-2xl sm-text-3xl font-black text-navy-900 mt-1">6 Keunggulan Utama Belajar di Mr Bean</h2>
+          <h2 id="keunggulanSectionTitle" class="text-2xl sm-text-3xl font-black text-navy-900 mt-1">6 Keunggulan Utama Belajar di Mr Bean</h2>
           <p class="text-slate-600 mt-2 text-sm sm-text-base">Kami merancang ekosistem belajar yang kondusif agar setiap peserta mengalami peningkatan signifikan sejak minggu pertama.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-3 gap-6">
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
-            <div class="icon-box bg-navy-900 text-white mb-4"><i class="fa-solid fa-users-rectangle"></i></div>
-            <h3 class="text-lg font-bold text-navy-900 mb-2">Small Class (Maks. 15 Siswa)</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Jumlah peserta dibatasi maksimal 15 orang per kelas agar interaksi lebih intensif dan setiap siswa mendapat porsi praktik berbicara yang merata.</p>
-          </div>
+        <div id="keunggulanGrid" class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-3 gap-6"></div>
+      </div>
+    </section>
 
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
-            <div class="icon-box bg-maroon-800 text-white mb-4"><i class="fa-solid fa-house-chimney-user"></i></div>
-            <h3 class="text-lg font-bold text-navy-900 mb-2">Asrama English Area 24/7</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Lingkungan tempat tinggal yang nyaman dan bersih dengan pendampingan Camp Tutor yang membiasakan percakapan bahasa Inggris sehari-hari.</p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
-            <div class="icon-box bg-navy-900 text-white mb-4"><i class="fa-solid fa-chalkboard-user"></i></div>
-            <h3 class="text-lg font-bold text-navy-900 mb-2">Tutor Profesional & Ramah</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Pengajar berpengalaman dengan metode penyampaian yang komunikatif, sabar membimbing dari tingkat pemula (nol) hingga mahir.</p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
-            <div class="icon-box bg-maroon-800 text-white mb-4"><i class="fa-solid fa-certificate"></i></div>
-            <h3 class="text-lg font-bold text-navy-900 mb-2">Sertifikat Resmi Lembaga</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Lulusan mendapatkan sertifikat resmi berizin Diknas yang valid digunakan untuk melamar pekerjaan, CPNS/BUMN, maupun syarat akademik.</p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
-            <div class="icon-box bg-navy-900 text-white mb-4"><i class="fa-solid fa-van-shuttle"></i></div>
-            <h3 class="text-lg font-bold text-navy-900 mb-2">Gratis Penjemputan Kediri</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Layanan penjemputan gratis dari Stasiun Kediri, Terminal Pare, dan titik pemberhentian travel langsung menuju asrama Mr Bean.</p>
-          </div>
-
-          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
-            <div class="icon-box bg-maroon-800 text-white mb-4"><i class="fa-solid fa-book-open-reader"></i></div>
-            <h3 class="text-lg font-bold text-navy-900 mb-2">Kurikulum Terpadu & Praktis</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">Mengintegrasikan Speaking, Pronunciation, Vocabulary, dan Grammar terapan sehingga siswa tidak hanya hafal rumus tapi lancar berbicara.</p>
+    <!-- KEGIATAN UTAMA & GALERI MEDIA -->
+    <section id="kegiatan" class="py-14 md-py-20 bg-slate-50 border-b border-slate-200">
+      <div class="container-main">
+        <div class="pb-6 mb-10 editorial-border flex flex-col md-flex-row md-items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-maroon-800">Dokumentasi & Aktivitas</span>
+            <h2 class="text-2xl sm-text-3xl font-black text-navy-900 mt-1">Kegiatan Utama & Galeri Media</h2>
+            <p class="text-slate-600 mt-1 text-sm">Suasana pembelajaran aktif, kegiatan asrama English Area, outing class, dan liputan kegiatan siswa.</p>
           </div>
         </div>
+
+        <div id="kegiatanGrid" class="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-6 lg-gap-8"></div>
       </div>
     </section>
 
     <!-- TESTIMONI ALUMNI -->
-    <section id="testimoni" class="py-14 md-py-20 bg-slate-50 border-b border-slate-200">
+    <section id="testimoni" class="py-14 md-py-20 bg-white border-b border-slate-200">
       <div class="container-main">
         <div class="pb-6 mb-10 editorial-border">
           <span class="text-xs font-bold uppercase tracking-widest text-maroon-800">Suara Alumni</span>
@@ -820,7 +797,7 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="py-14 md-py-20 bg-white">
+    <section id="faq" class="py-14 md-py-20 bg-slate-50">
       <div class="container-narrow">
         <div class="text-center mb-10">
           <span class="text-xs font-bold uppercase tracking-widest text-maroon-800">Pusat Informasi</span>
@@ -1009,7 +986,15 @@
         logoUrl: 'https://placehold.co/120x120/0f172a/ffffff.webp?text=MB',
         waAdmin: '6281234567890',
         teksSambutanWa: 'Halo Admin Mr Bean English Course, saya tertarik mendaftar kursus bahasa Inggris.',
-        alamat: 'Jl. Brawijaya No. 45, Kampung Inggris Pare, Kab. Kediri, Jawa Timur 64212'
+        alamat: 'Jl. Brawijaya No. 45, Kampung Inggris Pare, Kab. Kediri, Jawa Timur 64212',
+        periodeInfo: 'Periode Masuk: Tanggal 10 & 25 Setiap Bulan',
+        labelOffline: 'Program Offline (Pare)',
+        labelOnline: 'Program Online (Zoom)',
+        cpBadge: 'COMPANY PROFILE',
+        cpSub: 'PROFIL LEMBAGA RESMI',
+        cpTitle: 'Tentang Mr Bean English Course Kampung Inggris Pare',
+        cpDesc: 'Berdiri sejak 2014 di jantung Kampung Inggris Pare, Mr Bean English Course berkomitmen mencetak lulusan yang percaya diri berkomunikasi aktif dalam bahasa Inggris melalui kurikulum terpadu, tutor berpengalaman, dan lingkungan asrama English Area 24/7.',
+        cpImage: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?fm=webp&auto=format&fit=crop&w=800&q=80'
       },
       programs: [
         {
@@ -1068,6 +1053,40 @@
         { id: 'FAQ-02', pertanyaan: 'Apakah saya bisa mengikuti kelas jika kemampuan bahasa Inggris saya masih nol?', jawaban: 'Sangat bisa! Di hari pertama akan ada Placement Test untuk menempatkan Anda di kelas yang sesuai dengan level kemampuan dasar Anda.' },
         { id: 'FAQ-03', pertanyaan: 'Apakah tersedia fasilitas penjemputan dari Stasiun atau Terminal?', jawaban: 'Ya, kami menyediakan layanan penjemputan GRATIS dari Stasiun Kediri, Terminal Pare, maupun titik drop-off travel di area Pare.' },
         { id: 'FAQ-04', pertanyaan: 'Bagaimana sistem pembayaran kursusnya?', jawaban: 'Anda dapat melakukan booking kursi dengan DP minimal Rp 200.000 melalui transfer resmi lembaga, dan pelunasan dilakukan saat check-in di kantor Mr Bean Pare.' }
+      ],
+      keunggulan: [
+        { id: 'KGL-01', ikon: 'fa-solid fa-users-rectangle', warna: 'navy', judul: 'Small Class (Maks. 15 Siswa)', deskripsi: 'Jumlah peserta dibatasi maksimal 15 orang per kelas agar interaksi lebih intensif dan setiap siswa mendapat porsi praktik berbicara yang merata.' },
+        { id: 'KGL-02', ikon: 'fa-solid fa-house-chimney-user', warna: 'maroon', judul: 'Asrama English Area 24/7', deskripsi: 'Lingkungan tempat tinggal yang nyaman dan bersih dengan pendampingan Camp Tutor yang membiasakan percakapan bahasa Inggris sehari-hari.' },
+        { id: 'KGL-03', ikon: 'fa-solid fa-chalkboard-user', warna: 'navy', judul: 'Tutor Profesional & Ramah', deskripsi: 'Pengajar berpengalaman dengan metode penyampaian yang komunikatif, sabar membimbing dari tingkat pemula (nol) hingga mahir.' },
+        { id: 'KGL-04', ikon: 'fa-solid fa-certificate', warna: 'maroon', judul: 'Sertifikat Resmi Lembaga', deskripsi: 'Lulusan mendapatkan sertifikat resmi berizin Diknas yang valid digunakan untuk melamar pekerjaan, CPNS/BUMN, maupun syarat akademik.' },
+        { id: 'KGL-05', ikon: 'fa-solid fa-van-shuttle', warna: 'navy', judul: 'Gratis Penjemputan Kediri', deskripsi: 'Layanan penjemputan gratis dari Stasiun Kediri, Terminal Pare, dan titik pemberhentian travel langsung menuju asrama Mr Bean.' },
+        { id: 'KGL-06', ikon: 'fa-solid fa-book-open-reader', warna: 'maroon', judul: 'Kurikulum Terpadu & Praktis', deskripsi: 'Mengintegrasikan Speaking, Pronunciation, Vocabulary, dan Grammar terapan sehingga siswa tidak hanya hafal rumus tapi lancar berbicara.' }
+      ],
+      kegiatan: [
+        {
+          id: 'KGT-01',
+          kategori: 'KELAS INTENSIF',
+          judul: 'Daily Speaking & Public Speaking Practice',
+          tanggal: 'Program Harian • Kampung Inggris Pare',
+          deskripsi: 'Sesi praktik berbicara aktif di luar ruangan bersama tutor pembimbing untuk melatih kepercayaan diri, pelafalan, dan kelancaran komunikasi.',
+          gambar: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fm=webp&auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'KGT-02',
+          kategori: 'ASRAMA 24/7',
+          judul: 'Morning Vocabulary & Evening Camp Program',
+          tanggal: 'Kegiatan Asrama • English Area',
+          deskripsi: 'Pembiasaan kosakata baru setiap pagi dan diskusi santai setiap malam di lingkungan asrama yang wajib menggunakan bahasa Inggris.',
+          gambar: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?fm=webp&auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'KGT-03',
+          kategori: 'OUTING & WISATA',
+          judul: 'Study Tour & Native Speaker Interaction',
+          tanggal: 'Agenda Bulanan • Jawa Timur',
+          deskripsi: 'Kegiatan pembelajaran langsung di lapangan melalui diskusi interaktif dan wisata edukasi bersama seluruh peserta kursus.',
+          gambar: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?fm=webp&auto=format&fit=crop&w=800&q=80'
+        }
       ],
       pendaftar: []
     };
@@ -1175,6 +1194,8 @@
           if (Array.isArray(cached.programs) && cached.programs.length > 0) appState.programs = cached.programs;
           if (Array.isArray(cached.testimonials) && cached.testimonials.length > 0) appState.testimonials = cached.testimonials;
           if (Array.isArray(cached.faq) && cached.faq.length > 0) appState.faq = cached.faq;
+          if (Array.isArray(cached.keunggulan) && cached.keunggulan.length > 0) appState.keunggulan = cached.keunggulan;
+          if (Array.isArray(cached.kegiatan) && cached.kegiatan.length > 0) appState.kegiatan = cached.kegiatan;
           if (Array.isArray(cached.pendaftar)) appState.pendaftar = cached.pendaftar;
           return true;
         }
@@ -1228,6 +1249,12 @@
           }
           if (Array.isArray(result.faq) && result.faq.length > 0) {
             appState.faq = result.faq;
+          }
+          if (Array.isArray(result.keunggulan) && result.keunggulan.length > 0) {
+            appState.keunggulan = result.keunggulan;
+          }
+          if (Array.isArray(result.kegiatan) && result.kegiatan.length > 0) {
+            appState.kegiatan = result.kegiatan;
           }
           if (Array.isArray(result.pendaftar)) {
             appState.pendaftar = result.pendaftar;
@@ -1305,8 +1332,42 @@
 
       document.getElementById('footerAddress').innerHTML = `<i class="fa-solid fa-location-dot text-rose-400 mr-2"></i> ${escapeHtml(s.alamat || '')}`;
       document.getElementById('footerWaNumber').textContent = '+' + String(s.waAdmin || '6281234567890').replace(/\D/g, '');
+      const headerPeriodeEl = document.getElementById('headerPeriodeText');
+      if (headerPeriodeEl) headerPeriodeEl.textContent = s.periodeInfo || 'Periode Masuk: Tanggal 10 & 25 Setiap Bulan';
+
+      // Render Label Kategori Program (Dinamis dari Pengaturan Admin)
+      const labelOff = s.labelOffline || 'Program Offline (Pare)';
+      const labelOn = s.labelOnline || 'Program Online (Zoom)';
+      const tabOffSpan = document.getElementById('tabOfflineLabelText');
+      const tabOnSpan = document.getElementById('tabOnlineLabelText');
+      if (tabOffSpan) tabOffSpan.textContent = labelOff;
+      if (tabOnSpan) tabOnSpan.textContent = labelOn;
+
+      const navOff = document.getElementById('navLabelOffline');
+      const navOn = document.getElementById('navLabelOnline');
+      const mobOff = document.getElementById('mobileNavLabelOffline');
+      const mobOn = document.getElementById('mobileNavLabelOnline');
+      if (navOff) navOff.textContent = labelOff;
+      if (navOn) navOn.textContent = labelOn;
+      if (mobOff) mobOff.textContent = labelOff;
+      if (mobOn) mobOn.textContent = labelOn;
+
+      // Render Company Profile (Kolom Kanan Hero)
+      const cpImg = document.getElementById('companyProfileImg');
+      const cpImgSrc = optimizeWebpUrl(normalizeDriveUrl(s.cpImage)) || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?fm=webp&auto=format&fit=crop&w=800&q=80';
+      if (cpImg && cpImg.src !== cpImgSrc) cpImg.src = cpImgSrc;
+      const cpBadgeEl = document.getElementById('companyProfileBadge');
+      const cpSubEl = document.getElementById('companyProfileSub');
+      const cpTitleEl = document.getElementById('companyProfileTitle');
+      const cpDescEl = document.getElementById('companyProfileDesc');
+      if (cpBadgeEl) cpBadgeEl.textContent = s.cpBadge || 'COMPANY PROFILE';
+      if (cpSubEl) cpSubEl.textContent = s.cpSub || 'PROFIL LEMBAGA RESMI';
+      if (cpTitleEl) cpTitleEl.textContent = s.cpTitle || 'Tentang Mr Bean English Course Kampung Inggris Pare';
+      if (cpDescEl) cpDescEl.textContent = s.cpDesc || '';
 
       renderProgramsGrid();
+      renderKeunggulanGrid();
+      renderKegiatanGrid();
       renderTestimonialsGrid();
       renderFaqAccordion();
       populateProgramSelectOptions();
@@ -1314,93 +1375,184 @@
 
     function switchProgramTab(category) {
       activeProgramTab = category;
-      const btnOffline = document.getElementById('tabOfflineBtn');
-      const btnOnline = document.getElementById('tabOnlineBtn');
+      const tabOff = document.getElementById('tabOfflineBtn');
+      const tabOn = document.getElementById('tabOnlineBtn');
       const banner = document.getElementById('categoryBanner');
+      const labelOff = appState.settings.labelOffline || 'Program Offline (Pare)';
+      const labelOn = appState.settings.labelOnline || 'Program Online (Zoom)';
 
-      if (category === 'Offline') {
-        btnOffline.style.backgroundColor = 'var(--navy-900)';
-        btnOffline.style.color = '#FFFFFF';
-        btnOnline.style.backgroundColor = 'transparent';
-        btnOnline.style.color = 'var(--slate-700)';
-        banner.innerHTML = `
-          <div class="text-sm text-slate-700">
-            <strong class="text-navy-900">Program Offline Kampung Inggris Pare:</strong> Sudah termasuk fasilitas Asrama English Area, modul pembelajaran, dan sertifikat resmi.
-          </div>
-          <span class="text-xs font-bold px-3 py-1 rounded bg-rose-50 text-maroon-800 border border-rose-200 shrink-0">
-            Kuota Terbatas: 15 Siswa/Kelas
-          </span>
-        `;
-      } else {
-        btnOnline.style.backgroundColor = 'var(--navy-900)';
-        btnOnline.style.color = '#FFFFFF';
-        btnOffline.style.backgroundColor = 'transparent';
-        btnOffline.style.color = 'var(--slate-700)';
-        banner.innerHTML = `
-          <div class="text-sm text-slate-700">
-            <strong class="text-navy-900">Program Online Live Interaktif (Zoom):</strong> Belajar fleksibel dari mana saja dengan metode interaktif & E-Certificate resmi.
-          </div>
-          <span class="text-xs font-bold px-3 py-1 rounded bg-sky-50 text-navy-900 border border-sky-200 shrink-0">
-            Tersedia Kelas Pagi, Malam & Weekend
-          </span>
-        `;
+      if (tabOff && tabOn) {
+        if (category === 'Offline') {
+          tabOff.className = 'px-5 py-2-5 rounded-md text-sm font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer';
+          tabOff.style.backgroundColor = 'var(--navy-900)';
+          tabOff.style.color = '#FFFFFF';
+          tabOn.className = 'px-5 py-2-5 rounded-md text-sm font-bold transition text-slate-700 cursor-pointer';
+          tabOn.style.backgroundColor = 'transparent';
+          tabOn.style.color = 'var(--slate-700)';
+        } else {
+          tabOn.className = 'px-5 py-2-5 rounded-md text-sm font-bold transition bg-navy-900 text-white shadow-sm cursor-pointer';
+          tabOn.style.backgroundColor = 'var(--navy-900)';
+          tabOn.style.color = '#FFFFFF';
+          tabOff.className = 'px-5 py-2-5 rounded-md text-sm font-bold transition text-slate-700 cursor-pointer';
+          tabOff.style.backgroundColor = 'transparent';
+          tabOff.style.color = 'var(--slate-700)';
+        }
       }
+
+      if (banner) {
+        if (category === 'Offline') {
+          banner.innerHTML = `
+            <div class="text-sm text-slate-700">
+              <strong class="text-navy-900">${escapeHtml(labelOff)}:</strong> Sudah termasuk fasilitas Asrama English Area, modul pembelajaran, dan sertifikat resmi.
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded bg-rose-50 text-maroon-800 border border-rose-200 shrink-0">
+              Kuota Terbatas: 15 Siswa/Kelas
+            </span>
+          `;
+        } else {
+          banner.innerHTML = `
+            <div class="text-sm text-slate-700">
+              <strong class="text-navy-900">${escapeHtml(labelOn)}:</strong> Belajar interaktif dari mana saja bersama tutor Kampung Inggris Pare + E-Certificate resmi.
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded bg-sky-50 text-navy-800 border border-sky-200 shrink-0">
+              Jadwal Fleksibel & Rekaman Kelas
+            </span>
+          `;
+        }
+      }
+
       renderProgramsGrid();
+    }
+
+    function renderKeunggulanGrid() {
+      const grid = document.getElementById('keunggulanGrid');
+      const titleEl = document.getElementById('keunggulanSectionTitle');
+      const list = appState.keunggulan || [];
+      if (titleEl) {
+        titleEl.textContent = `${list.length} Keunggulan Utama Belajar di Mr Bean`;
+      }
+      if (!grid) return;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 bg-slate-50 rounded-xl border border-slate-200 text-slate-500">Belum ada data standar kualitas.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const isMaroon = String(item.warna || '').toLowerCase() === 'maroon';
+        return `
+          <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 card-hover transition">
+            <div class="icon-box ${isMaroon ? 'bg-maroon-800' : 'bg-navy-900'} text-white mb-4">
+              <i class="${escapeHtml(item.ikon || 'fa-solid fa-star')}"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900 mb-2">${escapeHtml(item.judul)}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(item.deskripsi)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderKegiatanGrid() {
+      const grid = document.getElementById('kegiatanGrid');
+      if (!grid) return;
+      const list = appState.kegiatan || [];
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-xl border border-slate-200 text-slate-500">Belum ada dokumentasi kegiatan atau media yang diunggah.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const imgSrc = optimizeWebpUrl(normalizeDriveUrl(item.gambar)) || 'https://placehold.co/800x500/0f172a/ffffff.webp?text=Kegiatan+Mr+Bean';
+        return `
+          <article class="bg-white rounded-xl border border-slate-200 shadow-xs card-hover transition flex flex-col overflow-hidden">
+            <div class="relative overflow-hidden bg-slate-100" style="height:12.5rem;">
+              <img src="${escapeHtml(imgSrc)}"
+                   referrerpolicy="no-referrer"
+                   loading="lazy"
+                   decoding="async"
+                   onerror="this.src='https://placehold.co/800x500/0f172a/ffffff.webp?text=Kegiatan+Mr+Bean'"
+                   alt="${escapeHtml(item.judul)}"
+                   class="program-img card-zoom-img" style="height:12.5rem;">
+              <span class="absolute top-3 left-3 px-2-5 py-1 rounded text-10 font-bold uppercase tracking-wider bg-navy-900 text-white">
+                ${escapeHtml(item.kategori || 'KEGIATAN')}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="text-xs font-semibold text-maroon-800 mb-1-5">
+                <i class="fa-regular fa-calendar-check mr-1"></i> ${escapeHtml(item.tanggal || 'Kampung Inggris Pare')}
+              </div>
+              <h3 class="text-lg font-bold text-navy-900 leading-snug mb-2">${escapeHtml(item.judul)}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed flex-1">${escapeHtml(item.deskripsi)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderProgramsGrid() {
       const grid = document.getElementById('programsGrid');
-      const filtered = appState.programs.filter(p => (p.kategori || 'Offline').toLowerCase() === activeProgramTab.toLowerCase());
+      if (!grid) return;
+
+      const labelOff = appState.settings.labelOffline || 'Program Offline (Pare)';
+      const labelOn = appState.settings.labelOnline || 'Program Online (Zoom)';
+      const filtered = (appState.programs || []).filter(p => String(p.kategori || 'Offline').toLowerCase() === activeProgramTab.toLowerCase());
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 bg-white rounded-xl border border-slate-200">Belum ada paket untuk kategori ${escapeHtml(activeProgramTab)}.</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-xl border border-slate-200 text-slate-500">Belum ada paket kursus pada kategori ini.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(prog => {
-        const fasilitasList = String(prog.fasilitas || '').split(',').map(f => f.trim()).filter(Boolean);
+        const facilitiesList = String(prog.fasilitas || '')
+          .split(',')
+          .map(f => f.trim())
+          .filter(Boolean);
         const imgSrc = optimizeWebpUrl(normalizeDriveUrl(prog.gambar)) || 'https://placehold.co/800x500/0f172a/ffffff.webp?text=Mr+Bean+Course';
+        const isOnline = String(prog.kategori || '').toLowerCase() === 'online';
+        const badgeLabel = isOnline ? labelOn : labelOff;
 
         return `
-          <div class="bg-white rounded-xl border border-slate-200 shadow-xs card-hover transition flex flex-col overflow-hidden">
+          <article class="bg-white rounded-xl border border-slate-200 shadow-xs card-hover transition flex flex-col overflow-hidden">
             <div class="relative overflow-hidden bg-slate-100" style="height:12rem;">
-              <img src="${escapeHtml(imgSrc)}" 
+              <img src="${escapeHtml(imgSrc)}"
                    referrerpolicy="no-referrer"
                    loading="lazy"
                    decoding="async"
                    onerror="this.src='https://placehold.co/800x500/0f172a/ffffff.webp?text=Mr+Bean+Course'"
-                   alt="${escapeHtml(prog.nama)}" 
+                   alt="${escapeHtml(prog.nama)}"
                    class="program-img card-zoom-img">
-              <span class="absolute top-3 left-3 px-2-5 py-1 rounded text-11 font-bold uppercase tracking-wider text-white ${prog.kategori === 'Online' ? 'bg-navy-800' : 'bg-maroon-800'}">
-                ${escapeHtml(prog.kategori)}
+              <span class="absolute top-3 left-3 px-2-5 py-1 rounded text-11 font-bold uppercase tracking-wider text-white ${isOnline ? 'bg-navy-800' : 'bg-maroon-800'}">
+                ${escapeHtml(badgeLabel)}
               </span>
-              <span class="absolute bottom-3 right-3 px-2-5 py-1 rounded text-white text-xs font-semibold" style="background:rgba(9,13,22,0.85);">
-                <i class="fa-regular fa-clock mr-1 text-rose-400"></i> ${escapeHtml(prog.durasi)}
+              <span class="absolute bottom-3 right-3 px-2-5 py-1 rounded text-11 font-semibold bg-white text-navy-900 shadow-xs">
+                <i class="fa-regular fa-clock mr-1 text-maroon-800"></i> ${escapeHtml(prog.durasi)}
               </span>
             </div>
 
             <div class="p-6 flex-1 flex flex-col">
               <h3 class="text-lg font-bold text-navy-900 leading-snug mb-2">${escapeHtml(prog.nama)}</h3>
-              <div class="mb-4 pb-4 border-b border-slate-100">
-                <span class="text-xs text-slate-500 block">Investasi Pendidikan</span>
-                <span class="text-2xl font-extrabold text-maroon-800">${escapeHtml(prog.harga)}</span>
+              <div class="mb-4 pb-3 border-b border-slate-100">
+                <span class="text-xs text-slate-500 block">Biaya Investasi Program</span>
+                <span class="text-2xl font-black text-maroon-800">${escapeHtml(prog.harga)}</span>
               </div>
 
-              <ul class="space-y-2 text-xs sm-text-sm text-slate-600 mb-6 flex-1" style="list-style:none;">
-                ${fasilitasList.map(item => `
+              <ul class="space-y-2 text-xs text-slate-600 mb-6 flex-1" style="list-style:none;">
+                ${facilitiesList.map(item => `
                   <li class="flex items-start space-x-2">
-                    <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
+                    <i class="fa-solid fa-circle-check text-emerald-600 mt-0-5 shrink-0"></i>
                     <span>${escapeHtml(item)}</span>
                   </li>
                 `).join('')}
               </ul>
 
-              <button onclick="openRegisterModal('${escapeHtml(prog.nama)} (${escapeHtml(prog.kategori)})')" 
-                      class="w-full py-3 rounded-lg btn-navy font-bold text-sm transition flex items-center justify-center cursor-pointer">
-                <i class="fa-brands fa-whatsapp mr-2 text-base text-emerald-400"></i> Daftar Paket Ini
+              <button onclick="openRegisterModal('${escapeHtml(prog.nama)}')"
+                      class="w-full py-3 px-4 rounded-lg btn-navy font-bold text-sm transition flex items-center justify-center shadow-xs cursor-pointer">
+                <span>Daftar Paket Ini</span>
+                <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
               </button>
             </div>
-          </div>
+          </article>
         `;
       }).join('');
     }
@@ -1469,8 +1621,11 @@
     function populateProgramSelectOptions() {
       const select = document.getElementById('regPaket');
       if (!select) return;
+      const labelOff = appState.settings.labelOffline || 'Program Offline (Pare)';
+      const labelOn = appState.settings.labelOnline || 'Program Online (Zoom)';
       select.innerHTML = appState.programs.map(p => {
-        const label = `${p.nama} (${p.kategori}) — ${p.harga}`;
+        const catLabel = p.kategori === 'Online' ? labelOn : labelOff;
+        const label = `${p.nama} (${catLabel}) — ${p.harga}`;
         return `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`;
       }).join('');
     }
@@ -1612,6 +1767,12 @@
                 <button onclick="AdminModule.switchTab('programs')" id="adminTabBtn-programs" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 whitespace-nowrap cursor-pointer" style="border:none;background:transparent;">
                   <i class="fa-solid fa-layer-group mr-1-5"></i> Kelola Paket Kursus
                 </button>
+                <button onclick="AdminModule.switchTab('keunggulan')" id="adminTabBtn-keunggulan" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 whitespace-nowrap cursor-pointer" style="border:none;background:transparent;">
+                  <i class="fa-solid fa-award mr-1-5"></i> Standar Kualitas
+                </button>
+                <button onclick="AdminModule.switchTab('kegiatan')" id="adminTabBtn-kegiatan" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 whitespace-nowrap cursor-pointer" style="border:none;background:transparent;">
+                  <i class="fa-solid fa-images mr-1-5"></i> Kegiatan & Media
+                </button>
                 <button onclick="AdminModule.switchTab('testimoni')" id="adminTabBtn-testimoni" class="admin-tab-btn px-4 py-2 rounded-lg text-slate-300 whitespace-nowrap cursor-pointer" style="border:none;background:transparent;">
                   <i class="fa-solid fa-comments mr-1-5"></i> Testimoni & FAQ
                 </button>
@@ -1623,20 +1784,14 @@
           </header>
 
           <main class="container-main py-8">
-            <div id="demoModeAlert" class="${SCRIPT_URL && SCRIPT_URL.trim() !== '' ? 'hidden' : ''} mb-6 p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm flex items-start space-x-3">
-              <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0-5"></i>
-              <div>
-                <p class="font-bold">Mode Simulasi Lokal Aktif (SCRIPT_URL belum diisi)</p>
-                <p class="text-xs mt-1">Masukkan URL Web App Google Apps Script Anda ke variabel <code class="bg-amber-100 px-2 py-0-5 rounded font-mono">SCRIPT_URL</code> di file <code class="font-mono">index.html</code>.</p>
-              </div>
-            </div>
-
-            <!-- TAB 1: PENDAFTAR -->
+            <!-- TAB 1: DATA PENDAFTAR -->
             <section id="adminSection-pendaftar" class="admin-section space-y-6">
               <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
-                <div class="p-6 border-b border-slate-200">
-                  <h2 class="text-lg font-bold text-navy-900">Daftar Calon Siswa Masuk</h2>
-                  <p class="text-xs text-slate-500">Data otomatis masuk saat pengunjung mengisi formulir pendaftaran di halaman depan.</p>
+                <div class="p-5 border-b border-slate-200 flex flex-col sm-flex-row sm-items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-lg font-bold text-navy-900">Data Calon Siswa Pendaftar</h2>
+                    <p class="text-xs text-slate-500">Daftar calon peserta yang mengisi formulir pendaftaran online.</p>
+                  </div>
                 </div>
                 <div class="overflow-x-auto">
                   <table class="data-table">
@@ -1651,14 +1806,39 @@
                         <th class="text-right">Aksi Cepat</th>
                       </tr>
                     </thead>
-                    <tbody id="adminPendaftarTableBody"></tbody>
+                    <tbody id="adminPendaftarTableBody" class="divide-y"></tbody>
                   </table>
                 </div>
               </div>
             </section>
 
-            <!-- TAB 2: PROGRAMS -->
+            <!-- TAB 2: KELOLA PAKET KURSUS & LABEL KATEGORI -->
             <section id="adminSection-programs" class="admin-section hidden space-y-6">
+              <!-- Pengaturan Edit Label Kategori (Offline / Online) -->
+              <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-6">
+                <div class="flex flex-col sm-flex-row sm-items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+                  <div>
+                    <h3 class="text-base font-bold text-navy-900">Edit Label Kategori Program (Tab & Badge)</h3>
+                    <p class="text-xs text-slate-500">Ubah nama label tab/kategori Offline & Online yang tampil di navigasi dan katalog kursus.</p>
+                  </div>
+                </div>
+                <form onsubmit="AdminModule.saveCategoryLabels(event)" class="grid grid-cols-1 sm-grid-cols-3 gap-4 items-end">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Label Kategori 1 (Offline)</label>
+                    <input type="text" id="editLabelOfflineInput" required placeholder="Program Offline (Pare)" class="form-control">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Label Kategori 2 (Online)</label>
+                    <input type="text" id="editLabelOnlineInput" required placeholder="Program Online (Zoom)" class="form-control">
+                  </div>
+                  <div>
+                    <button type="submit" class="w-full py-2-5 px-4 rounded-lg btn-maroon text-xs font-bold cursor-pointer">
+                      <i class="fa-solid fa-tag mr-1-5"></i> Simpan Label Kategori
+                    </button>
+                  </div>
+                </form>
+              </div>
+
               <div class="grid grid-cols-1 lg-grid-cols-12 gap-6">
                 <div class="lg-col-span-4">
                   <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-6">
@@ -1667,9 +1847,9 @@
                       <input type="hidden" id="progId">
                       <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Program</label>
-                        <select id="progKategori" required class="form-control">
-                          <option value="Offline">Offline (Kampung Inggris Pare)</option>
-                          <option value="Online">Online (Live Zoom)</option>
+                        <select id="progKategori" class="form-control">
+                          <option id="optProgOffline" value="Offline">Program Offline (Pare)</option>
+                          <option id="optProgOnline" value="Online">Program Online (Zoom)</option>
                         </select>
                       </div>
                       <div>
@@ -1678,11 +1858,11 @@
                           <img id="progGambarPreview" src="https://placehold.co/120x80/1e293b/ffffff.webp?text=WebP" referrerpolicy="no-referrer" style="width:5rem;height:3.5rem;object-fit:cover;" class="rounded-lg border border-slate-300 shrink-0 bg-slate-100">
                           <input type="file" id="progFileInput" accept="image/*" onchange="AdminModule.uploadProgramPhoto(event)" class="file-input file-input-maroon">
                         </div>
-                        <input type="text" id="progGambar" required placeholder="URL Google Drive atau hasil konversi WebP..." oninput="document.getElementById('progGambarPreview').src = normalizeDriveUrl(this.value)" class="form-control text-xs font-mono">
+                        <input type="text" id="progGambar" placeholder="URL Gambar atau hasil upload otomatis..." oninput="document.getElementById('progGambarPreview').src = normalizeDriveUrl(this.value)" class="form-control text-xs font-mono">
                       </div>
                       <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Program</label>
-                        <input type="text" id="progNama" required placeholder="Contoh: Integrated Speaking 1 Bulan" class="form-control">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Paket Kursus</label>
+                        <input type="text" id="progNama" required placeholder="Contoh: Integrated Speaking (1 Bulan)" class="form-control">
                       </div>
                       <div class="grid grid-cols-2 gap-3">
                         <div>
@@ -1696,7 +1876,7 @@
                       </div>
                       <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Fasilitas (Pisahkan dengan koma)</label>
-                        <textarea id="progFasilitas" rows="3" required placeholder="Asrama English Area, Modul Belajar, Sertifikat Resmi" class="form-control"></textarea>
+                        <textarea id="progFasilitas" rows="3" required placeholder="Asrama English Area, Modul, Sertifikat Resmi" class="form-control"></textarea>
                       </div>
                       <div class="pt-2 flex gap-2">
                         <button type="submit" class="flex-1 py-2-5 rounded-lg btn-navy text-xs font-bold cursor-pointer">
@@ -1710,7 +1890,7 @@
                 <div class="lg-col-span-8">
                   <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
                     <div class="p-5 border-b border-slate-200">
-                      <h3 class="text-base font-bold text-navy-900">Daftar Semua Paket Kursus</h3>
+                      <h3 class="text-base font-bold text-navy-900">Daftar Paket Kursus Aktif</h3>
                     </div>
                     <div id="adminProgramsList" class="divide-y"></div>
                   </div>
@@ -1718,7 +1898,119 @@
               </div>
             </section>
 
-            <!-- TAB 3: TESTIMONI & FAQ -->
+            <!-- TAB 3: STANDAR KUALITAS / KEUNGGULAN -->
+            <section id="adminSection-keunggulan" class="admin-section hidden space-y-6">
+              <div class="grid grid-cols-1 lg-grid-cols-12 gap-6">
+                <div class="lg-col-span-4">
+                  <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-6">
+                    <h3 id="keunggulanFormTitle" class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Tambah Standar Kualitas</h3>
+                    <form id="adminKeunggulanForm" onsubmit="AdminModule.saveKeunggulan(event)" class="space-y-3-5">
+                      <input type="hidden" id="kglId">
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Keunggulan</label>
+                        <input type="text" id="kglJudul" required placeholder="Contoh: Small Class (Maks. 15 Siswa)" class="form-control">
+                      </div>
+                      <div class="grid grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs font-bold text-slate-700 mb-1">Pilihan Ikon</label>
+                          <select id="kglIkon" class="form-control text-xs">
+                            <option value="fa-solid fa-users-rectangle">Kelas / Siswa</option>
+                            <option value="fa-solid fa-house-chimney-user">Asrama / Rumah</option>
+                            <option value="fa-solid fa-chalkboard-user">Tutor / Pengajar</option>
+                            <option value="fa-solid fa-certificate">Sertifikat / Penghargaan</option>
+                            <option value="fa-solid fa-van-shuttle">Penjemputan / Transport</option>
+                            <option value="fa-solid fa-book-open-reader">Buku / Kurikulum</option>
+                            <option value="fa-solid fa-globe">Bahasa / Internasional</option>
+                            <option value="fa-solid fa-star">Bintang Unggulan</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold text-slate-700 mb-1">Warna Badge Ikon</label>
+                          <select id="kglWarna" class="form-control text-xs">
+                            <option value="navy">Biru Dongker (Navy)</option>
+                            <option value="maroon">Merah Marun (Maroon)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Penjelasan</label>
+                        <textarea id="kglDeskripsi" rows="3" required placeholder="Tuliskan penjelasan keunggulan lembaga..." class="form-control"></textarea>
+                      </div>
+                      <div class="pt-2 flex gap-2">
+                        <button type="submit" class="flex-1 py-2-5 rounded-lg btn-navy text-xs font-bold cursor-pointer">
+                          <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Keunggulan
+                        </button>
+                        <button type="button" onclick="AdminModule.resetKeunggulanForm()" class="px-3 py-2-5 rounded-lg border border-slate-300 text-slate-600 text-xs font-semibold bg-white cursor-pointer">Reset</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+                <div class="lg-col-span-8">
+                  <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
+                    <div class="p-5 border-b border-slate-200">
+                      <h3 class="text-base font-bold text-navy-900">Daftar Poin Standar Kualitas</h3>
+                    </div>
+                    <div id="adminKeunggulanList" class="divide-y"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 4: KEGIATAN UTAMA & MEDIA -->
+            <section id="adminSection-kegiatan" class="admin-section hidden space-y-6">
+              <div class="grid grid-cols-1 lg-grid-cols-12 gap-6">
+                <div class="lg-col-span-4">
+                  <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-6">
+                    <h3 id="kegiatanFormTitle" class="text-base font-bold text-navy-900 pb-3 mb-4 border-b border-slate-200">Tambah Kegiatan / Media</h3>
+                    <form id="adminKegiatanForm" onsubmit="AdminModule.saveKegiatan(event)" class="space-y-3-5">
+                      <input type="hidden" id="kgtId">
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Upload Foto Kegiatan (Otomatis WebP ke Google Drive)</label>
+                        <div class="flex items-center gap-3 mb-2">
+                          <img id="kgtGambarPreview" src="https://placehold.co/120x80/1e293b/ffffff.webp?text=Media" referrerpolicy="no-referrer" style="width:5rem;height:3.5rem;object-fit:cover;" class="rounded-lg border border-slate-300 shrink-0 bg-slate-100">
+                          <input type="file" id="kgtFileInput" accept="image/*" onchange="AdminModule.uploadKegiatanPhoto(event)" class="file-input file-input-maroon">
+                        </div>
+                        <input type="text" id="kgtGambar" required placeholder="URL Foto atau hasil upload WebP..." oninput="document.getElementById('kgtGambarPreview').src = normalizeDriveUrl(this.value)" class="form-control text-xs font-mono">
+                      </div>
+                      <div class="grid grid-cols-2 gap-3">
+                        <div>
+                          <label class="block text-xs font-bold text-slate-700 mb-1">Label Kategori</label>
+                          <input type="text" id="kgtKategori" required placeholder="KELAS INTENSIF" class="form-control">
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold text-slate-700 mb-1">Waktu / Lokasi</label>
+                          <input type="text" id="kgtTanggal" required placeholder="Program Harian • Pare" class="form-control">
+                        </div>
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Kegiatan / Berita</label>
+                        <input type="text" id="kgtJudul" required placeholder="Contoh: Daily Speaking Practice" class="form-control">
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Deskripsi Singkat</label>
+                        <textarea id="kgtDeskripsi" rows="3" required placeholder="Jelaskan aktivitas atau liputan kegiatan..." class="form-control"></textarea>
+                      </div>
+                      <div class="pt-2 flex gap-2">
+                        <button type="submit" class="flex-1 py-2-5 rounded-lg btn-maroon text-xs font-bold cursor-pointer">
+                          <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Kegiatan
+                        </button>
+                        <button type="button" onclick="AdminModule.resetKegiatanForm()" class="px-3 py-2-5 rounded-lg border border-slate-300 text-slate-600 text-xs font-semibold bg-white cursor-pointer">Reset</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+                <div class="lg-col-span-8">
+                  <div class="bg-white rounded-xl shadow-xs border border-slate-200 overflow-hidden">
+                    <div class="p-5 border-b border-slate-200">
+                      <h3 class="text-base font-bold text-navy-900">Daftar Kegiatan Utama & Media</h3>
+                    </div>
+                    <div id="adminKegiatanList" class="divide-y"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 5: TESTIMONI & FAQ -->
             <section id="adminSection-testimoni" class="admin-section hidden space-y-8">
               <div class="grid grid-cols-1 lg-grid-cols-12 gap-6">
                 <div class="lg-col-span-4 bg-white rounded-xl shadow-xs border border-slate-200 p-6">
@@ -1775,8 +2067,8 @@
             <section id="adminSection-settings" class="admin-section hidden">
               <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-6" style="max-width:48rem;">
                 <div class="pb-4 mb-6 border-b border-slate-200">
-                  <h2 class="text-lg font-bold text-navy-900">Pengaturan Identitas Lembaga & Logo</h2>
-                  <p class="text-xs text-slate-500 mt-1">Logo otomatis dikompresi ke format WebP sebelum disimpan ke Google Drive.</p>
+                  <h2 class="text-lg font-bold text-navy-900">Pengaturan Identitas Lembaga, Logo & Company Profile</h2>
+                  <p class="text-xs text-slate-500 mt-1">Logo dan foto Company Profile otomatis dikompresi ke format WebP sebelum disimpan ke Google Drive.</p>
                 </div>
                 <form onsubmit="AdminModule.saveSettings(event)" class="space-y-5">
                   <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm-flex-row items-center gap-5">
@@ -1805,9 +2097,48 @@
                     <input type="text" id="setTeksSambutanWa" required class="form-control">
                   </div>
                   <div>
+                    <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Teks Info Periode Masuk (Header Atas)</label>
+                    <input type="text" id="setPeriodeInfo" required placeholder="Contoh: Periode Masuk: Tanggal 10 & 25 Setiap Bulan" class="form-control">
+                  </div>
+                  <div>
                     <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Alamat Lengkap Sekretariat</label>
                     <textarea id="setAlamat" rows="2" required class="form-control"></textarea>
                   </div>
+
+                  <!-- Pengaturan Kartu Company Profile (Kolom Kanan Hero) -->
+                  <div class="pt-4 border-t border-slate-200 space-y-4">
+                    <h3 class="text-sm font-bold text-navy-900 uppercase tracking-wider">Pengaturan Kartu Company Profile (Halaman Utama)</h3>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm-flex-row items-center gap-5">
+                      <img id="settingsCpImgPreview" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?fm=webp&auto=format&fit=crop&w=800&q=80" referrerpolicy="no-referrer" style="width:6.5rem;height:4.5rem;object-fit:cover;" class="rounded-xl border border-slate-300 bg-white shrink-0">
+                      <div class="flex-1 w-full space-y-2">
+                        <label class="block text-xs font-bold uppercase text-slate-700">Upload Foto Company Profile (Otomatis WebP ke Google Drive)</label>
+                        <input type="file" id="cpFileInput" accept="image/*" onchange="AdminModule.uploadCpPhoto(event)" class="file-input file-input-maroon">
+                        <div>
+                          <label class="block text-11 font-semibold text-slate-500 mt-1 mb-1">URL Foto Company Profile:</label>
+                          <input type="text" id="setCpImage" oninput="document.getElementById('settingsCpImgPreview').src = normalizeDriveUrl(this.value)" class="form-control text-xs font-mono">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm-grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Badge Atas Foto</label>
+                        <input type="text" id="setCpBadge" required placeholder="COMPANY PROFILE" class="form-control">
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Sub-Judul Keterangan</label>
+                        <input type="text" id="setCpSub" required placeholder="PROFIL LEMBAGA RESMI" class="form-control">
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Judul Company Profile</label>
+                      <input type="text" id="setCpTitle" required class="form-control">
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Deskripsi Company Profile</label>
+                      <textarea id="setCpDesc" rows="3" required class="form-control"></textarea>
+                    </div>
+                  </div>
+
                   <div class="pt-2">
                     <button type="submit" class="px-6 py-3 rounded-lg btn-maroon font-bold text-sm shadow-sm cursor-pointer">
                       <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Simpan Perubahan ke Google Sheets
@@ -1867,6 +2198,8 @@
       renderAll() {
         this.renderPendaftar();
         this.renderPrograms();
+        this.renderKeunggulan();
+        this.renderKegiatan();
         this.renderTestimonials();
         this.renderFaq();
         this.populateSettings();
@@ -1909,6 +2242,19 @@
       renderPrograms() {
         const listEl = document.getElementById('adminProgramsList');
         if (!listEl) return;
+        const labelOff = appState.settings.labelOffline || 'Program Offline (Pare)';
+        const labelOn = appState.settings.labelOnline || 'Program Online (Zoom)';
+
+        // Sinkronkan input & dropdown label kategori di panel admin
+        const inOff = document.getElementById('editLabelOfflineInput');
+        const inOn = document.getElementById('editLabelOnlineInput');
+        const optOff = document.getElementById('optProgOffline');
+        const optOn = document.getElementById('optProgOnline');
+        if (inOff && document.activeElement !== inOff) inOff.value = labelOff;
+        if (inOn && document.activeElement !== inOn) inOn.value = labelOn;
+        if (optOff) optOff.textContent = labelOff;
+        if (optOn) optOn.textContent = labelOn;
+
         const programs = appState.programs || [];
         if (programs.length === 0) {
           listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada paket kursus.</div>`;
@@ -1917,6 +2263,7 @@
 
         listEl.innerHTML = programs.map(p => {
           const imgSrc = normalizeDriveUrl(p.gambar) || 'https://placehold.co/120x80/0f172a/ffffff.webp?text=Foto';
+          const catBadge = p.kategori === 'Online' ? labelOn : labelOff;
           return `
             <div class="p-4 flex flex-col sm-flex-row sm-items-center justify-between gap-4">
               <div class="flex items-start space-x-3-5">
@@ -1924,7 +2271,7 @@
                 <div>
                   <div class="flex items-center gap-2">
                     <span class="px-2 py-0-5 rounded text-10 font-bold uppercase ${p.kategori === 'Online' ? 'bg-sky-100 text-navy-900' : 'bg-rose-100 text-maroon-800'}">
-                      ${escapeHtml(p.kategori)}
+                      ${escapeHtml(catBadge)}
                     </span>
                     <span class="text-xs text-slate-500">${escapeHtml(p.durasi)}</span>
                   </div>
@@ -1945,90 +2292,23 @@
         }).join('');
       },
 
-      renderTestimonials() {
-        const listEl = document.getElementById('adminTestimonialsList');
-        if (!listEl) return;
-        const items = appState.testimonials || [];
-        if (items.length === 0) {
-          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada testimoni.</div>`;
-          return;
-        }
-        listEl.innerHTML = items.map(t => `
-          <div class="p-4 flex items-start justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-navy-900">${escapeHtml(t.nama)}</span>
-                <span class="text-xs text-amber-500 font-bold">★ ${escapeHtml(t.rating || 5)}</span>
-              </div>
-              <p class="text-xs text-slate-600 mt-1 italic">"${escapeHtml(t.ulasan)}"</p>
-            </div>
-            <button onclick="AdminModule.deleteTestimonial('${escapeHtml(t.id)}')" class="px-2-5 py-1-5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold shrink-0 cursor-pointer" style="border:none;">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </div>
-        `).join('');
-      },
+      saveCategoryLabels(e) {
+        e.preventDefault();
+        const labelOffline = document.getElementById('editLabelOfflineInput').value.trim();
+        const labelOnline = document.getElementById('editLabelOnlineInput').value.trim();
+        if (!labelOffline || !labelOnline) return;
 
-      renderFaq() {
-        const listEl = document.getElementById('adminFaqList');
-        if (!listEl) return;
-        const items = appState.faq || [];
-        if (items.length === 0) {
-          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada data FAQ.</div>`;
-          return;
-        }
-        listEl.innerHTML = items.map(f => `
-          <div class="p-4 flex items-start justify-between gap-4">
-            <div>
-              <h4 class="font-bold text-sm text-navy-900">${escapeHtml(f.pertanyaan)}</h4>
-              <p class="text-xs text-slate-600 mt-1">${escapeHtml(f.jawaban)}</p>
-            </div>
-            <button onclick="AdminModule.deleteFaq('${escapeHtml(f.id)}')" class="px-2-5 py-1-5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold shrink-0 cursor-pointer" style="border:none;">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </div>
-        `).join('');
-      },
+        appState.settings.labelOffline = labelOffline;
+        appState.settings.labelOnline = labelOnline;
+        saveToCache();
+        this.renderPrograms();
+        renderAllPublicUI();
+        switchProgramTab(activeProgramTab);
+        showToast('Label kategori program diperbarui!', 'success');
 
-      populateSettings() {
-        const s = appState.settings || {};
-        const logoSrc = normalizeDriveUrl(s.logoUrl) || 'https://placehold.co/120x120/0f172a/ffffff.webp?text=MB';
-        document.getElementById('setNamaLembaga').value = s.namaLembaga || '';
-        document.getElementById('setWaAdmin').value = String(s.waAdmin || '');
-        document.getElementById('setTeksSambutanWa').value = s.teksSambutanWa || '';
-        document.getElementById('setAlamat').value = s.alamat || '';
-        document.getElementById('setLogoUrl').value = s.logoUrl || '';
-        document.getElementById('settingsLogoPreview').src = logoSrc;
-      },
-
-      editProgram(id) {
-        const prog = appState.programs.find(p => String(p.id) === String(id));
-        if (!prog) return;
-        document.getElementById('programFormTitle').textContent = 'Edit Paket Kursus';
-        document.getElementById('progId').value = prog.id;
-        document.getElementById('progKategori').value = prog.kategori || 'Offline';
-        document.getElementById('progNama').value = prog.nama || '';
-        document.getElementById('progDurasi').value = prog.durasi || '';
-        document.getElementById('progHarga').value = prog.harga || '';
-        document.getElementById('progFasilitas').value = prog.fasilitas || '';
-        document.getElementById('progGambar').value = prog.gambar || '';
-        document.getElementById('progGambarPreview').src = normalizeDriveUrl(prog.gambar) || 'https://placehold.co/120x80/1e293b/ffffff.webp?text=WebP';
-      },
-
-      resetProgramForm() {
-        document.getElementById('programFormTitle').textContent = 'Tambah Paket Kursus Baru';
-        document.getElementById('adminProgramForm').reset();
-        document.getElementById('progId').value = '';
-        document.getElementById('progGambarPreview').src = 'https://placehold.co/120x80/1e293b/ffffff.webp?text=WebP';
-      },
-
-      uploadProgramPhoto(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        compressImageToWebP(file, 800, 0.82, (webpBase64) => {
-          document.getElementById('progGambar').value = webpBase64;
-          document.getElementById('progGambarPreview').src = webpBase64;
-          showToast('Foto dikonversi ke WebP & siap diunggah ke Google Drive.', 'info');
+        postToSheetsBackground({
+          action: 'updateSettings',
+          data: { labelOffline, labelOnline }
         });
       },
 
@@ -2050,22 +2330,311 @@
         else appState.programs.push(progData);
 
         saveToCache();
+        this.resetProgramForm();
         this.renderAll();
         renderAllPublicUI();
-        this.resetProgramForm();
-        showToast('Paket diperbarui! Menyimpan WebP ke Google Drive...', 'success');
+        showToast('Paket kursus disimpan! Mengunggah ke Google Drive di latar belakang...', 'success');
 
-        postToSheetsBackground({ action: 'saveProgram', data: progData }, (res) => {
+        postToSheetsBackground({ action: 'saveProgram', data: { ...progData, id } }, (res) => {
           if (res.data) {
-            const idx = appState.programs.findIndex(p => String(p.id) === String(progData.id) || String(p.id) === String(res.data.id));
-            if (idx >= 0) {
-              appState.programs[idx] = res.data;
-              saveToCache();
-              this.renderAll();
-              renderAllPublicUI();
-            }
+            const idx = appState.programs.findIndex(p => String(p.id) === String(progData.id));
+            if (idx >= 0) appState.programs[idx] = res.data;
+            saveToCache();
+            renderAllPublicUI();
+            this.renderAll();
           }
         });
+      },
+
+      editProgram(id) {
+        const prog = appState.programs.find(p => String(p.id) === String(id));
+        if (!prog) return;
+        document.getElementById('programFormTitle').textContent = 'Edit Paket Kursus';
+        document.getElementById('progId').value = prog.id;
+        document.getElementById('progKategori').value = prog.kategori || 'Offline';
+        document.getElementById('progNama').value = prog.nama;
+        document.getElementById('progDurasi').value = prog.durasi;
+        document.getElementById('progHarga').value = prog.harga;
+        document.getElementById('progFasilitas').value = prog.fasilitas;
+        document.getElementById('progGambar').value = prog.gambar || '';
+        document.getElementById('progGambarPreview').src = normalizeDriveUrl(prog.gambar) || 'https://placehold.co/120x80/1e293b/ffffff.webp?text=WebP';
+        document.getElementById('progNama').focus();
+      },
+
+      resetProgramForm() {
+        document.getElementById('programFormTitle').textContent = 'Tambah Paket Kursus Baru';
+        document.getElementById('adminProgramForm').reset();
+        document.getElementById('progId').value = '';
+        document.getElementById('progGambarPreview').src = 'https://placehold.co/120x80/1e293b/ffffff.webp?text=WebP';
+      },
+
+      uploadProgramPhoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        compressImageToWebP(file, 800, 0.85, (webpBase64) => {
+          document.getElementById('progGambar').value = webpBase64;
+          document.getElementById('progGambarPreview').src = webpBase64;
+          showToast('Foto dikonversi ke format WebP & siap disimpan.', 'info');
+        });
+      },
+
+      renderKeunggulan() {
+        const listEl = document.getElementById('adminKeunggulanList');
+        if (!listEl) return;
+        const list = appState.keunggulan || [];
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada poin standar kualitas.</div>`;
+          return;
+        }
+        listEl.innerHTML = list.map(k => {
+          const isMaroon = String(k.warna || '').toLowerCase() === 'maroon';
+          return `
+            <div class="p-4 flex flex-col sm-flex-row sm-items-center justify-between gap-4">
+              <div class="flex items-start space-x-3-5">
+                <div class="icon-box ${isMaroon ? 'bg-maroon-800' : 'bg-navy-900'} text-white shrink-0" style="width:2.5rem;height:2.5rem;font-size:1rem;">
+                  <i class="${escapeHtml(k.ikon || 'fa-solid fa-star')}"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-navy-900">${escapeHtml(k.judul)}</h4>
+                  <p class="text-xs text-slate-600 mt-0-5">${escapeHtml(k.deskripsi)}</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2 shrink-0">
+                <button onclick="AdminModule.editKeunggulan('${escapeHtml(k.id)}')" class="px-3 py-1-5 rounded-lg bg-slate-100 text-navy-900 text-xs font-bold cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
+                </button>
+                <button onclick="AdminModule.deleteKeunggulan('${escapeHtml(k.id)}')" class="px-3 py-1-5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-trash mr-1"></i> Hapus
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      saveKeunggulan(e) {
+        e.preventDefault();
+        const id = document.getElementById('kglId').value.trim();
+        const itemData = {
+          id: id || ('KGL-' + Date.now()),
+          judul: document.getElementById('kglJudul').value.trim(),
+          ikon: document.getElementById('kglIkon').value,
+          warna: document.getElementById('kglWarna').value,
+          deskripsi: document.getElementById('kglDeskripsi').value.trim()
+        };
+
+        const idx = appState.keunggulan.findIndex(k => String(k.id) === String(itemData.id));
+        if (idx >= 0) appState.keunggulan[idx] = itemData;
+        else appState.keunggulan.push(itemData);
+
+        saveToCache();
+        this.resetKeunggulanForm();
+        this.renderKeunggulan();
+        renderKeunggulanGrid();
+        showToast('Standar kualitas berhasil disimpan!', 'success');
+
+        postToSheetsBackground({ action: 'saveKeunggulan', data: { ...itemData, id } });
+      },
+
+      editKeunggulan(id) {
+        const item = appState.keunggulan.find(k => String(k.id) === String(id));
+        if (!item) return;
+        document.getElementById('keunggulanFormTitle').textContent = 'Edit Standar Kualitas';
+        document.getElementById('kglId').value = item.id;
+        document.getElementById('kglJudul').value = item.judul;
+        document.getElementById('kglIkon').value = item.ikon || 'fa-solid fa-users-rectangle';
+        document.getElementById('kglWarna').value = item.warna || 'navy';
+        document.getElementById('kglDeskripsi').value = item.deskripsi;
+        document.getElementById('kglJudul').focus();
+      },
+
+      resetKeunggulanForm() {
+        document.getElementById('keunggulanFormTitle').textContent = 'Tambah Standar Kualitas';
+        document.getElementById('adminKeunggulanForm').reset();
+        document.getElementById('kglId').value = '';
+      },
+
+      deleteKeunggulan(id) {
+        appState.keunggulan = appState.keunggulan.filter(k => String(k.id) !== String(id));
+        saveToCache();
+        this.renderKeunggulan();
+        renderKeunggulanGrid();
+        showToast('Standar kualitas dihapus.', 'info');
+        postToSheetsBackground({ action: 'deleteKeunggulan', id });
+      },
+
+      renderKegiatan() {
+        const listEl = document.getElementById('adminKegiatanList');
+        if (!listEl) return;
+        const list = appState.kegiatan || [];
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada data kegiatan atau media.</div>`;
+          return;
+        }
+        listEl.innerHTML = list.map(item => {
+          const imgSrc = normalizeDriveUrl(item.gambar) || 'https://placehold.co/120x80/0f172a/ffffff.webp?text=Media';
+          return `
+            <div class="p-4 flex flex-col sm-flex-row sm-items-center justify-between gap-4">
+              <div class="flex items-start space-x-3-5">
+                <img src="${escapeHtml(imgSrc)}" referrerpolicy="no-referrer" loading="lazy" style="width:4.5rem;height:3.25rem;object-fit:cover;" class="rounded-lg border border-slate-200 shrink-0 bg-slate-100">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0-5 rounded text-10 font-bold uppercase bg-navy-900 text-white">${escapeHtml(item.kategori || 'KEGIATAN')}</span>
+                    <span class="text-xs text-slate-500">${escapeHtml(item.tanggal || '')}</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-navy-900 mt-0-5">${escapeHtml(item.judul)}</h4>
+                  <p class="text-xs text-slate-600 mt-0-5">${escapeHtml(item.deskripsi)}</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2 shrink-0">
+                <button onclick="AdminModule.editKegiatan('${escapeHtml(item.id)}')" class="px-3 py-1-5 rounded-lg bg-slate-100 text-navy-900 text-xs font-bold cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
+                </button>
+                <button onclick="AdminModule.deleteKegiatan('${escapeHtml(item.id)}')" class="px-3 py-1-5 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer" style="border:none;">
+                  <i class="fa-solid fa-trash mr-1"></i> Hapus
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      saveKegiatan(e) {
+        e.preventDefault();
+        const id = document.getElementById('kgtId').value.trim();
+        const itemData = {
+          id: id || ('KGT-' + Date.now()),
+          kategori: document.getElementById('kgtKategori').value.trim(),
+          tanggal: document.getElementById('kgtTanggal').value.trim(),
+          judul: document.getElementById('kgtJudul').value.trim(),
+          deskripsi: document.getElementById('kgtDeskripsi').value.trim(),
+          gambar: document.getElementById('kgtGambar').value.trim() || 'https://placehold.co/800x500/0f172a/ffffff.webp?text=Kegiatan+Mr+Bean'
+        };
+
+        const idx = appState.kegiatan.findIndex(k => String(k.id) === String(itemData.id));
+        if (idx >= 0) appState.kegiatan[idx] = itemData;
+        else appState.kegiatan.push(itemData);
+
+        saveToCache();
+        this.resetKegiatanForm();
+        this.renderKegiatan();
+        renderKegiatanGrid();
+        showToast('Kegiatan & media disimpan! Mengunggah ke Google Drive...', 'success');
+
+        postToSheetsBackground({ action: 'saveKegiatan', data: { ...itemData, id } }, (res) => {
+          if (res.data) {
+            const index = appState.kegiatan.findIndex(k => String(k.id) === String(itemData.id));
+            if (index >= 0) appState.kegiatan[index] = res.data;
+            saveToCache();
+            renderKegiatanGrid();
+            this.renderKegiatan();
+          }
+        });
+      },
+
+      editKegiatan(id) {
+        const item = appState.kegiatan.find(k => String(k.id) === String(id));
+        if (!item) return;
+        document.getElementById('kegiatanFormTitle').textContent = 'Edit Kegiatan / Media';
+        document.getElementById('kgtId').value = item.id;
+        document.getElementById('kgtKategori').value = item.kategori || '';
+        document.getElementById('kgtTanggal').value = item.tanggal || '';
+        document.getElementById('kgtJudul').value = item.judul || '';
+        document.getElementById('kgtDeskripsi').value = item.deskripsi || '';
+        document.getElementById('kgtGambar').value = item.gambar || '';
+        document.getElementById('kgtGambarPreview').src = normalizeDriveUrl(item.gambar) || 'https://placehold.co/120x80/1e293b/ffffff.webp?text=Media';
+        document.getElementById('kgtJudul').focus();
+      },
+
+      resetKegiatanForm() {
+        document.getElementById('kegiatanFormTitle').textContent = 'Tambah Kegiatan / Media';
+        document.getElementById('adminKegiatanForm').reset();
+        document.getElementById('kgtId').value = '';
+        document.getElementById('kgtGambarPreview').src = 'https://placehold.co/120x80/1e293b/ffffff.webp?text=Media';
+      },
+
+      uploadKegiatanPhoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        compressImageToWebP(file, 800, 0.85, (webpBase64) => {
+          document.getElementById('kgtGambar').value = webpBase64;
+          document.getElementById('kgtGambarPreview').src = webpBase64;
+          showToast('Foto kegiatan dikonversi ke WebP & siap disimpan.', 'info');
+        });
+      },
+
+      deleteKegiatan(id) {
+        appState.kegiatan = appState.kegiatan.filter(k => String(k.id) !== String(id));
+        saveToCache();
+        this.renderKegiatan();
+        renderKegiatanGrid();
+        showToast('Kegiatan & media dihapus.', 'info');
+        postToSheetsBackground({ action: 'deleteKegiatan', id });
+      },
+
+      renderTestimonials() {
+        const listEl = document.getElementById('adminTestimonialsList');
+        if (!listEl) return;
+        const list = appState.testimonials || [];
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada testimoni.</div>`;
+          return;
+        }
+        listEl.innerHTML = list.map(t => `
+          <div class="p-4 flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center space-x-2">
+                <h4 class="font-bold text-sm text-navy-900">${escapeHtml(t.nama)}</h4>
+                <span class="text-xs text-amber-500 font-bold">★ ${escapeHtml(t.rating)}/5</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1 italic">"${escapeHtml(t.ulasan)}"</p>
+            </div>
+            <button onclick="AdminModule.deleteTestimonial('${escapeHtml(t.id)}')" class="px-2-5 py-1-5 rounded bg-rose-50 text-rose-700 text-xs font-bold shrink-0 cursor-pointer" style="border:none;">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      },
+
+      renderFaq() {
+        const listEl = document.getElementById('adminFaqList');
+        if (!listEl) return;
+        const list = appState.faq || [];
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="p-6 text-center text-slate-500 text-sm">Belum ada FAQ.</div>`;
+          return;
+        }
+        listEl.innerHTML = list.map(f => `
+          <div class="p-4 flex items-start justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-sm text-navy-900">${escapeHtml(f.pertanyaan)}</h4>
+              <p class="text-xs text-slate-600 mt-1">${escapeHtml(f.jawaban)}</p>
+            </div>
+            <button onclick="AdminModule.deleteFaq('${escapeHtml(f.id)}')" class="px-2-5 py-1-5 rounded bg-rose-50 text-rose-700 text-xs font-bold shrink-0 cursor-pointer" style="border:none;">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      },
+
+      populateSettings() {
+        const s = appState.settings || {};
+        const logoSrc = normalizeDriveUrl(s.logoUrl) || 'https://placehold.co/120x120/0f172a/ffffff.webp?text=MB';
+        const cpImgSrc = normalizeDriveUrl(s.cpImage) || 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?fm=webp&auto=format&fit=crop&w=800&q=80';
+        document.getElementById('setNamaLembaga').value = s.namaLembaga || '';
+        document.getElementById('setWaAdmin').value = String(s.waAdmin || '');
+        document.getElementById('setTeksSambutanWa').value = s.teksSambutanWa || '';
+        document.getElementById('setPeriodeInfo').value = s.periodeInfo || 'Periode Masuk: Tanggal 10 & 25 Setiap Bulan';
+        document.getElementById('setAlamat').value = s.alamat || '';
+        document.getElementById('setLogoUrl').value = s.logoUrl || '';
+        document.getElementById('settingsLogoPreview').src = logoSrc;
+
+        document.getElementById('setCpImage').value = s.cpImage || '';
+        document.getElementById('settingsCpImgPreview').src = cpImgSrc;
+        document.getElementById('setCpBadge').value = s.cpBadge || 'COMPANY PROFILE';
+        document.getElementById('setCpSub').value = s.cpSub || 'PROFIL LEMBAGA RESMI';
+        document.getElementById('setCpTitle').value = s.cpTitle || '';
+        document.getElementById('setCpDesc').value = s.cpDesc || '';
       },
 
       deleteProgram(id) {
@@ -2138,20 +2707,36 @@
         });
       },
 
+      uploadCpPhoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        compressImageToWebP(file, 800, 0.85, (webpBase64) => {
+          document.getElementById('setCpImage').value = webpBase64;
+          document.getElementById('settingsCpImgPreview').src = webpBase64;
+          showToast('Foto Company Profile dikonversi ke WebP & siap disimpan.', 'info');
+        });
+      },
+
       saveSettings(e) {
         e.preventDefault();
         const updatedSettings = {
           namaLembaga: document.getElementById('setNamaLembaga').value.trim(),
           waAdmin: document.getElementById('setWaAdmin').value.trim(),
           teksSambutanWa: document.getElementById('setTeksSambutanWa').value.trim(),
+          periodeInfo: document.getElementById('setPeriodeInfo').value.trim(),
           alamat: document.getElementById('setAlamat').value.trim(),
-          logoUrl: document.getElementById('setLogoUrl').value.trim()
+          logoUrl: document.getElementById('setLogoUrl').value.trim(),
+          cpImage: document.getElementById('setCpImage').value.trim(),
+          cpBadge: document.getElementById('setCpBadge').value.trim(),
+          cpSub: document.getElementById('setCpSub').value.trim(),
+          cpTitle: document.getElementById('setCpTitle').value.trim(),
+          cpDesc: document.getElementById('setCpDesc').value.trim()
         };
         appState.settings = { ...appState.settings, ...updatedSettings };
         saveToCache();
         renderAllPublicUI();
         this.renderAll();
-        showToast('Pengaturan diperbarui! Menyimpan ke Google Drive...', 'success');
+        showToast('Pengaturan & Company Profile diperbarui! Menyimpan ke Google Drive...', 'success');
 
         postToSheetsBackground({ action: 'updateSettings', data: updatedSettings }, (res) => {
           if (res.data) {
